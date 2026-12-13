@@ -1,0 +1,453 @@
+/*! Safelight 1.0.0 for SearXNG | AGPL-3.0-or-later | https://github.com/sandyseacastle/safelight-searxng
+ *  Fonts: Atkinson Hyperlegible Next and Newsreader, SIL Open Font License 1.1 */
+/* ---- layout-sidebar.css ---- */
+/* Safelight left bar: an optional layout, added after safelight.css.
+   Categories, the wordmark, About and Preferences move into a bar on the left,
+   so the results start right under the search box. The home page keeps its
+   centred search, and phones keep the regular layout. */
+
+@media (min-width: 760px) {
+  :root[class] {
+    --sl-rail-w: 88px;
+    --sl-header-h: 76px;
+    --sl-logo-w: 0px;
+    --sl-gap: 0px;
+    --sl-pad: 40px;
+  }
+
+  /* the bar itself: drawn behind the fixed wordmark, categories and links */
+  :root[class] body:not(.index_endpoint) {
+    padding-inline-start: var(--sl-rail-w);
+  }
+
+  :root[class] body:not(.index_endpoint)::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    width: var(--sl-rail-w);
+    box-sizing: border-box;
+    background: var(--sl-rail);
+    border-right: 1px solid var(--sl-rule);
+  }
+
+  :root[class][dir="rtl"] body:not(.index_endpoint)::before {
+    left: auto;
+    right: 0;
+    border-right: 0;
+    border-left: 1px solid var(--sl-rule);
+  }
+
+  /* ---- wordmark at the top of the bar ---- */
+  :root[class] #main_results #search_logo,
+  :root[class] :is(.page_with_header > a:has(> img.logo)) {
+    position: fixed;
+    top: 16px;
+    left: 0;
+    z-index: 32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--sl-rail-w);
+    height: 46px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border-radius: 0;
+    font-family: var(--sl-serif);
+    font-size: 1.0625rem;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--sl-heading);
+    text-decoration: none;
+  }
+
+  :root[class][dir="rtl"] #main_results #search_logo,
+  :root[class][dir="rtl"] :is(.page_with_header > a:has(> img.logo)) {
+    left: auto;
+    right: 0;
+  }
+
+  :root[class] #main_results #search_logo span[hidden] {
+    font-size: inherit;
+  }
+
+  /* ---- results header: the search box alone ---- */
+  :root[class] #main_results #search {
+    padding: 16px var(--sl-pad) 14px;
+    border-bottom: 0;
+  }
+
+  /* ---- categories down the bar ---- */
+  :root[class] #main_results #categories {
+    position: fixed;
+    top: 72px;
+    bottom: 128px;
+    left: 0;
+    z-index: 32;
+    width: var(--sl-rail-w);
+    margin: 0;
+    /* an instance with many categories can scroll the list; no scrollbar is drawn */
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  :root[class] #main_results #categories::-webkit-scrollbar {
+    display: none;
+  }
+
+  :root[class][dir="rtl"] #main_results #categories {
+    left: auto;
+    right: 0;
+  }
+
+  :root[class] #main_results #categories_container {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: auto;
+  }
+
+  :root[class] #main_results button.category_button,
+  :root[class] #main_results .category_checkbox label,
+  :root[class] body:not(.index_endpoint) #links_on_top a {
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 76px;
+    padding: 4px 0 5px !important;
+    box-sizing: border-box;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow: none;
+  }
+
+  :root[class] #main_results button.category_button svg,
+  :root[class] #main_results .category_checkbox label svg,
+  :root[class] body:not(.index_endpoint) #links_on_top svg,
+  :root[class] #main_results #links_on_top svg {
+    display: block;
+    flex-shrink: 0;
+    box-sizing: content-box;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 4px 16px;
+    border-radius: 14px;
+    color: var(--sl-muted);
+  }
+
+  :root[class] #main_results button.category_button:hover svg,
+  :root[class] #main_results .category_checkbox label:hover svg,
+  :root[class] body:not(.index_endpoint) #links_on_top a:hover svg {
+    background: var(--sl-raised);
+    color: var(--sl-text);
+  }
+
+  /* the current category: a filled pill behind its icon */
+  :root[class] #main_results button.category_button.selected,
+  :root[class] #main_results .category_checkbox input:checked + label {
+    box-shadow: none;
+  }
+
+  :root[class] #main_results button.category_button.selected svg,
+  :root[class] #main_results .category_checkbox input:checked + label svg {
+    background: var(--sl-pill);
+    color: var(--sl-pill-icon);
+  }
+
+  :root[class] #main_results button.category_button:focus-visible {
+    outline-offset: -2px;
+    border-radius: 10px;
+  }
+
+  /* ---- About and Preferences at the foot of the bar ---- */
+  :root[class] body:not(.index_endpoint) #links_on_top {
+    position: fixed;
+    top: auto;
+    bottom: 12px;
+    left: 0;
+    right: auto;
+    z-index: 32;
+    flex-direction: column;
+    gap: 2px;
+    width: var(--sl-rail-w);
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+
+  :root[class][dir="rtl"] body:not(.index_endpoint) #links_on_top {
+    left: auto;
+    right: 0;
+  }
+
+  :root[class] body:not(.index_endpoint) #links_on_top a {
+    display: flex;
+    margin: 0;
+  }
+
+  :root[class] body:not(.index_endpoint) #links_on_top a span {
+    font-size: inherit;
+  }
+
+  /* the image details panel starts under the shorter header */
+  :root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail {
+    top: var(--sl-header-h);
+  }
+
+  /* pages with a header (preferences, about, stats): the title starts at the top */
+  :root[class] .page_with_header {
+    padding-top: 28px;
+  }
+
+  :root[class] .page_with_header > h1 {
+    margin-top: 0;
+  }
+
+  :root[class] #main_info ul.tabs {
+    margin-top: 6px;
+  }
+
+  /* centre alignment, counted inside the space next to the bar */
+  :root[class].center-alignment-yes {
+    --sl-pad: max(40px, calc((100vw - var(--sl-rail-w) - var(--sl-col) - var(--sl-side) - 72px) / 2));
+  }
+}
+
+/* ---- short windows: icons only, so the bar never needs to scroll ---- */
+@media (min-width: 760px) and (max-height: 779.98px) {
+  :root[class] #main_results .category_name,
+  :root[class] body:not(.index_endpoint) #links_on_top a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  :root[class] #main_results button.category_button,
+  :root[class] #main_results .category_checkbox label,
+  :root[class] body:not(.index_endpoint) #links_on_top a {
+    padding: 3px 0 !important;
+  }
+
+  :root[class] #main_results #categories {
+    bottom: 84px;
+    overflow: visible;
+  }
+
+  /* the name appears beside the icon on hover or keyboard focus */
+  :root[class] #main_results button.category_button,
+  :root[class] #main_results .category_checkbox label,
+  :root[class] body:not(.index_endpoint) #links_on_top a {
+    position: relative;
+  }
+
+  :root[class] #main_results button.category_button:is(:hover, :focus-visible) .category_name,
+  :root[class] #main_results .category_checkbox label:hover .category_name,
+  :root[class] body:not(.index_endpoint) #links_on_top a:is(:hover, :focus-visible) span {
+    top: 50%;
+    left: calc(100% + 10px);
+    z-index: 40;
+    width: auto;
+    height: auto;
+    padding: 3px 8px;
+    overflow: visible;
+    clip-path: none;
+    border-radius: 6px;
+    background: var(--sl-tip-bg);
+    color: var(--sl-tip-fg);
+    font-weight: 400;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  :root[class][dir="rtl"] #main_results button.category_button:is(:hover, :focus-visible) .category_name,
+  :root[class][dir="rtl"] #main_results .category_checkbox label:hover .category_name,
+  :root[class][dir="rtl"] body:not(.index_endpoint) #links_on_top a:is(:hover, :focus-visible) span {
+    left: auto;
+    right: calc(100% + 10px);
+  }
+}
+
+/* ---- preferences: sections listed down the left of the page ---- */
+@media (min-width: 1100px) {
+  :root[class] #main_preferences.page_with_header {
+    max-width: 1060px;
+  }
+
+  :root[class] #main_preferences #search_form > .tabs {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    grid-auto-rows: min-content;
+    column-gap: 40px;
+    row-gap: 2px;
+    align-items: start;
+  }
+
+  :root[class] #main_preferences #search_form > .tabs > label,
+  :root[class] body #main_preferences #search_form > .tabs > input:checked ~ label {
+    grid-column: 1;
+    padding: 9px 12px;
+    border-radius: 9px;
+    box-shadow: none;
+  }
+
+  :root[class] #main_preferences #search_form > .tabs > label:hover {
+    background: var(--sl-sheet);
+  }
+
+  :root[class] #main_preferences #search_form > .tabs > input:checked + label,
+  :root[class] body #main_preferences #search_form > .tabs > input:checked + label {
+    background: var(--sl-raised);
+    box-shadow: none;
+  }
+
+  :root[class] #main_preferences #search_form > .tabs > section {
+    grid-column: 2;
+    grid-row: 1 / span 12;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  :root[class] #main_preferences #search_form > .tabs > section > fieldset:first-child,
+  :root[class] #main_preferences #search_form > .tabs > section > :first-child {
+    padding-top: 6px;
+  }
+
+  :root[class] #main_preferences #search_form > p.small_font,
+  :root[class] #main_preferences #search_form > input[type="submit"],
+  :root[class] #main_preferences #search_form > .preferences_back:first-of-type {
+    margin-inline-start: 240px;
+  }
+
+  :root[class] #main_preferences #search_form > .preferences_back:first-of-type {
+    margin-inline-start: 0;
+  }
+}
+
+/* ---- wide windows: the bar opens out, with labels beside the icons ---- */
+@media (min-width: 1600px) {
+  :root[class] {
+    --sl-rail-w: 248px;
+  }
+
+  :root[class] #main_results #search_logo,
+  :root[class] :is(.page_with_header > a:has(> img.logo)) {
+    justify-content: flex-start;
+    padding-inline-start: 28px;
+    font-size: 1.625rem;
+    letter-spacing: -0.02em;
+  }
+
+  :root[class] #main_results #categories {
+    top: 76px;
+    left: 14px;
+    width: calc(var(--sl-rail-w) - 28px);
+  }
+
+  :root[class][dir="rtl"] #main_results #categories {
+    left: auto;
+    right: 14px;
+  }
+
+  :root[class] #main_results #categories_container,
+  :root[class] body:not(.index_endpoint) #links_on_top {
+    align-items: stretch;
+  }
+
+  :root[class] body:not(.index_endpoint) #links_on_top {
+    left: 14px;
+    bottom: 14px;
+    width: calc(var(--sl-rail-w) - 28px);
+  }
+
+  :root[class][dir="rtl"] body:not(.index_endpoint) #links_on_top {
+    left: auto;
+    right: 14px;
+  }
+
+  :root[class] #main_results button.category_button,
+  :root[class] #main_results .category_checkbox label,
+  :root[class] body:not(.index_endpoint) #links_on_top a {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    width: auto;
+    height: 42px;
+    padding: 0 14px !important;
+    border-radius: 11px;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    text-align: start;
+  }
+
+  :root[class] #main_results button.category_button svg,
+  :root[class] #main_results .category_checkbox label svg,
+  :root[class] body:not(.index_endpoint) #links_on_top svg,
+  :root[class] #main_results #links_on_top svg {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  :root[class] #main_results button.category_button:hover,
+  :root[class] #main_results .category_checkbox label:hover,
+  :root[class] body:not(.index_endpoint) #links_on_top a:hover {
+    background: var(--sl-raised);
+  }
+
+  :root[class] #main_results button.category_button:hover svg,
+  :root[class] #main_results .category_checkbox label:hover svg,
+  :root[class] body:not(.index_endpoint) #links_on_top a:hover svg {
+    background: none;
+  }
+
+  :root[class] #main_results button.category_button.selected,
+  :root[class] #main_results .category_checkbox input:checked + label {
+    background: var(--sl-pill);
+  }
+
+  :root[class] #main_results button.category_button.selected svg,
+  :root[class] #main_results .category_checkbox input:checked + label svg {
+    background: none;
+  }
+
+  /* the results sit in the middle of the space beside the bar */
+  :root[class] {
+    --sl-pad: max(40px, calc((100vw - var(--sl-rail-w) - var(--sl-col) - var(--sl-side) - 72px) / 2));
+  }
+}
+
+@media (min-width: 1600px) and (max-height: 779.98px) {
+  :root[class] #main_results .category_name,
+  :root[class] body:not(.index_endpoint) #links_on_top a span {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  :root[class] #main_results button.category_button:is(:hover, :focus-visible) .category_name,
+  :root[class] #main_results .category_checkbox label:hover .category_name,
+  :root[class] body:not(.index_endpoint) #links_on_top a:is(:hover, :focus-visible) span {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-weight: inherit;
+    transform: none;
+  }
+
+  :root[class] #main_results button.category_button,
+  :root[class] #main_results .category_checkbox label,
+  :root[class] body:not(.index_endpoint) #links_on_top a {
+    height: 36px;
+    padding: 0 14px !important;
+  }
+}

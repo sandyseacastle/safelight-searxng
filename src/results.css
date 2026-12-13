@@ -1,0 +1,805 @@
+/* Results column: layout, a single result, engine bars and cached copy,
+   page links, corrections and the no-results message. */
+
+:root[class] #main_results div#results {
+  display: grid;
+  grid-template:
+    "corrections sidebar" min-content
+    "answers sidebar" min-content
+    "urls sidebar" 1fr
+    "pagination sidebar" min-content
+    / minmax(0, var(--sl-col)) var(--sl-side);
+  column-gap: 72px;
+  justify-content: start;
+  width: auto;
+  margin: 22px var(--sl-pad) 64px var(--sl-offset);
+}
+
+[dir="rtl"]:root[class] #main_results div#results {
+  margin: 22px var(--sl-offset) 64px var(--sl-pad);
+}
+
+:root[class] #main_results #urls {
+  grid-area: urls;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Right to left: the layout mirrors (address line, engine bars, thumbnails), while each
+   title and snippet takes its direction from its own text, so English results keep their
+   punctuation in place. SearXNG itself sets the results list to left-to-right. */
+:root[class][dir="rtl"] #main_results #urls {
+  direction: rtl;
+  text-align: right;
+}
+
+:root[class][dir="rtl"] #urls .result h3,
+:root[class][dir="rtl"] #urls .result .content,
+:root[class][dir="rtl"] #urls .result .attributes > div,
+:root[class][dir="rtl"] #urls .result .result_author,
+:root[class][dir="rtl"] #urls .result .result_views {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
+/* addresses always read left to right, aligned with the rest of the line */
+:root[class][dir="rtl"] #urls .result .url_wrapper {
+  direction: ltr;
+  justify-content: flex-end;
+}
+
+/* ---- one result ---- */
+:root[class] .result {
+  position: relative;
+  width: auto;
+  margin: 0;
+  padding: 0 0 22px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+/* SearXNG boxes these categories with !important margins; Safelight keeps one flat list */
+:root[class] #main_results .result.category-videos,
+:root[class] #main_results .result.category-news,
+:root[class] #main_results .result.category-map,
+:root[class] #main_results .result.category-music,
+:root[class] #main_results .result.category-social,
+:root[class] #main_results .result.result-file {
+  margin: 0 !important;
+  border: 0;
+  border-radius: 0;
+}
+
+:root[class] .result .result_inner {
+  overflow: visible;
+  min-width: 0;
+}
+
+/* address line, leaving room on the right for the engine bars and cached icon */
+:root[class] .result .url_header {
+  display: flex;
+  gap: 0;
+  min-width: 0;
+  padding-inline-end: 64px;
+  text-decoration: none;
+}
+
+:root[class] .result .url_wrapper {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--sl-muted);
+}
+
+:root[class] .result .url_wrapper .url_o1 {
+  flex-shrink: 0;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0;
+  color: var(--sl-url);
+}
+
+:root[class] .result .url_wrapper .url_o1::after {
+  content: none;
+}
+
+:root[class] .result .url_wrapper .url_o2 {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+  text-align: start;
+  padding: 0;
+  color: var(--sl-muted);
+}
+
+:root[class] .result .url_wrapper .url_o2 .url_i2 {
+  float: none;
+}
+
+:root[class] .result .url_header:hover .url_wrapper {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+/* title */
+:root[class] .result h3 {
+  margin: 3px 0 4px;
+  padding: 0;
+  font-family: var(--sl-serif);
+  font-size: 1.3125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  font-variation-settings: "opsz" 24;
+}
+
+:root[class] .result h3 a {
+  font-size: inherit;
+  font-weight: inherit;
+  color: var(--sl-link);
+}
+
+:root[class] .result h3 a:visited {
+  color: var(--sl-visited);
+}
+
+:root[class] .result h3 a:hover {
+  color: var(--sl-link-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+:root[class] .result h3 .highlight {
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* description: at most three lines; matched words in bold */
+:root[class] .result .content {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--sl-text);
+  overflow-wrap: break-word;
+}
+
+:root[class] .result-default .content,
+:root[class] .result-videos .content,
+:root[class] .result-paper .content,
+:root[class] .result-file .content,
+:root[class] .result-torrent .content,
+:root[class] .result-packages .content {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+:root[class] .result .content .highlight,
+:root[class] .result .stat .highlight {
+  color: var(--sl-strong);
+  font-weight: 700;
+  background: none;
+}
+
+:root[class] .result .empty_element {
+  font-style: normal;
+  color: var(--sl-muted);
+}
+
+/* dates, authors, views, lengths: one quiet line */
+:root[class] .result .published_date,
+:root[class] .result .result_length,
+:root[class] .result .result_views,
+:root[class] .result .result_author,
+:root[class] .result .result_shipping,
+:root[class] .result .result_source_country {
+  display: inline-block;
+  margin: 0 12px 3px 0;
+  font-size: 0.84375rem;
+  color: var(--sl-muted);
+}
+
+:root[class][dir="rtl"] .result .published_date,
+:root[class][dir="rtl"] .result .result_length,
+:root[class][dir="rtl"] .result .result_views,
+:root[class][dir="rtl"] .result .result_author {
+  margin: 0 0 3px 12px;
+}
+
+:root[class] .result .published_date {
+  color: var(--sl-url);
+}
+
+/* "show media", "show map" and similar */
+:root[class] .result .altlink {
+  margin: 4px 0 0;
+}
+
+:root[class] .result .altlink a,
+:root[class] .result a.btn-collapse,
+:root[class] .result small > a.btn-collapse {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 16px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sl-link);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+:root[class] .result .altlink a svg,
+:root[class] .result a.btn-collapse svg {
+  width: 15px;
+  height: 15px;
+}
+
+:root[class] .result .altlink a:hover,
+:root[class] .result a.btn-collapse:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+/* thumbnails next to ordinary results (news and the like): small, on the right */
+:root[class] .result:has(> a.thumbnail_link) {
+  min-height: 102px;
+  padding-inline-end: 144px;
+}
+
+:root[class] .result > a.thumbnail_link {
+  position: absolute;
+  top: 26px;
+  inset-inline-end: 0;
+  float: none;
+  width: 120px;
+  height: 80px;
+  aspect-ratio: auto;
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--sl-raised);
+}
+
+:root[class] .result a.thumbnail_link img.thumbnail {
+  object-fit: cover;
+}
+
+:root[class] .result a.thumbnail_link img.thumbnail_bg {
+  display: none;
+}
+
+:root[class] .result a.thumbnail_link .thumbnail_length {
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--sl-scrim);
+  color: var(--sl-strong);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ---- engine bars and cached copy, at the end of the address line ---- */
+:root[class] .result .engines {
+  --b1: var(--sl-bar-off);
+  --b2: var(--sl-bar-off);
+  --b3: var(--sl-bar-off);
+  --b4: var(--sl-bar-off);
+
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -5px;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: auto 26px 26px;
+  align-items: center;
+  justify-content: normal;
+  float: none;
+  clear: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 0;
+  line-height: 1.5;
+  color: var(--sl-muted);
+}
+
+:root[class] .result .engines:has(> span:nth-of-type(1)) { --b1: var(--sl-bar-on); }
+:root[class] .result .engines:has(> span:nth-of-type(2)) { --b2: var(--sl-bar-on); }
+:root[class] .result .engines:has(> span:nth-of-type(3)) { --b3: var(--sl-bar-on); }
+:root[class] .result .engines:has(> span:nth-of-type(4)) { --b4: var(--sl-bar-on); }
+
+/* the four bars, drawn as one picture */
+:root[class] .result .engines::before {
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--b1), var(--b1)) 5px 17px / 3px 3px no-repeat,
+    linear-gradient(var(--b2), var(--b2)) 10px 14px / 3px 6px no-repeat,
+    linear-gradient(var(--b3), var(--b3)) 15px 11px / 3px 9px no-repeat,
+    linear-gradient(var(--b4), var(--b4)) 20px 8px / 3px 12px no-repeat;
+}
+
+/* engine names stay hidden until the bars are hovered or focused */
+:root[class] .result .engines > span {
+  display: none;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0 10px;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  text-align: start;
+  white-space: nowrap;
+  color: var(--sl-tip-fg);
+}
+
+:root[class] .result .engines > svg {
+  display: none;
+}
+
+/* the cached copy: an archive icon; its word appears when the card opens */
+:root[class] .result .engines .cache_link {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  border-radius: 6px;
+  font-size: 0 !important;
+  color: var(--sl-muted);
+  text-decoration: none;
+}
+
+:root[class] .result .engines .cache_link::before {
+  content: "";
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='5' rx='1'/%3E%3Cpath d='M5 9v10h14V9'/%3E%3Cpath d='M10 13h4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='5' rx='1'/%3E%3Cpath d='M5 9v10h14V9'/%3E%3Cpath d='M10 13h4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:root[class] .result .engines .cache_link:hover {
+  background: var(--sl-raised);
+  color: var(--sl-strong);
+}
+
+/* open: a small card listing the engines, with the cached copy as a labelled link */
+:root[class] .result .engines:hover,
+:root[class] .result .engines:focus-within {
+  z-index: 20;
+  min-width: 172px;
+  padding-bottom: 6px;
+  background: var(--sl-tip-bg);
+  box-shadow: var(--sl-shadow);
+}
+
+/* the card's heading counts the engines */
+:root[class] .result .engines:hover::after,
+:root[class] .result .engines:focus-within::after {
+  content: "1 engine";
+  grid-column: 1;
+  grid-row: 1;
+  padding-inline-start: 10px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: var(--sl-tip-muted);
+}
+
+:root[class] .result .engines:has(> span:nth-of-type(2)):hover::after,
+:root[class] .result .engines:has(> span:nth-of-type(2)):focus-within::after { content: "2 engines"; }
+:root[class] .result .engines:has(> span:nth-of-type(3)):hover::after,
+:root[class] .result .engines:has(> span:nth-of-type(3)):focus-within::after { content: "3 engines"; }
+:root[class] .result .engines:has(> span:nth-of-type(4)):hover::after,
+:root[class] .result .engines:has(> span:nth-of-type(4)):focus-within::after { content: "4 engines"; }
+:root[class] .result .engines:has(> span:nth-of-type(5)):hover::after,
+:root[class] .result .engines:has(> span:nth-of-type(5)):focus-within::after { content: "5 engines"; }
+:root[class] .result .engines:has(> span:nth-of-type(6)):hover::after,
+:root[class] .result .engines:has(> span:nth-of-type(6)):focus-within::after { content: "6 or more engines"; }
+
+:root[class] .result .engines:hover > span,
+:root[class] .result .engines:focus-within > span {
+  display: block;
+}
+
+:root[class] .result .engines:hover > span:first-of-type,
+:root[class] .result .engines:focus-within > span:first-of-type {
+  padding-top: 2px;
+}
+
+:root[class] .result .engines:hover .cache_link,
+:root[class] .result .engines:focus-within .cache_link {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  justify-content: flex-start;
+  gap: 6px;
+  width: auto;
+  height: 28px;
+  margin: 4px 4px 0;
+  padding: 0 6px;
+  font-size: 0.8125rem !important;
+  font-weight: 700;
+  color: var(--sl-tip-fg);
+  border-top: 1px solid color-mix(in srgb, var(--sl-tip-muted) 30%, transparent);
+  border-radius: 0 0 6px 6px;
+}
+
+:root[class] .result .engines:hover .cache_link:hover,
+:root[class] .result .engines .cache_link:focus-visible {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+:root[class] .result .engines:hover,
+:root[class] .result .engines:focus-within {
+  --sl-bar-on: var(--sl-tip-bar);
+  --sl-bar-off: color-mix(in srgb, var(--sl-tip-muted) 35%, transparent);
+}
+
+/* ---- keyboard navigation highlight (SearXNG's hotkeys) ---- */
+:root[class] article[data-vim-selected] {
+  background: var(--sl-sheet);
+  border-radius: 10px;
+  box-shadow: 0 0 0 12px var(--sl-sheet);
+  border: 0;
+}
+
+:root[class] article[data-vim-selected]::before {
+  content: none;
+}
+
+/* ---- corrections: "Try searching for:" ---- */
+:root[class] #corrections {
+  grid-area: corrections;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0 0 22px;
+  font-size: 0.9375rem;
+  color: var(--sl-muted);
+}
+
+:root[class] #corrections h4 {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font-family: var(--sl-sans);
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--sl-muted);
+}
+
+:root[class] #corrections .left,
+:root[class] #corrections form {
+  display: inline;
+  margin: 0;
+}
+
+:root[class] #corrections input[type="submit"] {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  color: var(--sl-link);
+  font-size: inherit;
+  font-weight: 700;
+}
+
+:root[class] #corrections input[type="submit"]:hover {
+  text-decoration: underline;
+  filter: none;
+}
+
+/* ---- instant answers ---- */
+:root[class] #answers {
+  grid-area: answers;
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  background: var(--sl-sheet);
+  border: 1px solid var(--sl-rule);
+  border-radius: 12px;
+  color: var(--sl-text);
+}
+
+/* ---- no results ---- */
+:root[class] .dialog-error-block,
+:root[class] .dialog-warning-block {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--sl-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+:root[class] .dialog-error-block p,
+:root[class] .dialog-warning-block p {
+  margin: 0 0 10px;
+}
+
+:root[class] .dialog-error-block p:first-child strong {
+  display: block;
+  font-family: var(--sl-serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: var(--sl-heading);
+}
+
+:root[class] .dialog-error-block ul,
+:root[class] .dialog-warning-block ul {
+  margin: 0;
+  padding-inline-start: 20px;
+  line-height: 1.6;
+}
+
+:root[class] .dialog-error-block li,
+:root[class] .dialog-warning-block li {
+  margin-bottom: 4px;
+}
+
+/* SearXNG's own error banner at the top of a page */
+:root[class] .dialog-error {
+  margin: 12px var(--sl-pad);
+  padding: 12px 16px;
+  background: var(--sl-sheet);
+  border: 1px solid var(--sl-border);
+  border-radius: 12px;
+  color: var(--sl-text);
+}
+
+/* ---- page links ---- */
+:root[class] #pagination {
+  grid-area: pagination;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0 !important;
+}
+
+:root[class] #pagination br {
+  display: none;
+}
+
+:root[class] #pagination .numbered_pagination form {
+  display: contents;
+}
+
+:root[class] #pagination .previous_page,
+:root[class] #pagination .next_page {
+  display: block;
+  margin: 0;
+}
+
+:root[class] #pagination .previous_page > div,
+:root[class] #pagination .next_page > div {
+  float: none;
+  display: block;
+  margin: 0;
+}
+
+:root[class] #pagination .previous_page {
+  order: 1;
+}
+
+:root[class] #pagination .numbered_pagination {
+  order: 2;
+  display: flex;
+  gap: 6px;
+  overflow: visible;
+}
+
+:root[class] #pagination .next_page {
+  order: 3;
+  margin-inline-start: 4px;
+}
+
+:root[class] #pagination .previous_page button,
+:root[class] #pagination .next_page button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  margin: 0;
+  padding: 0 16px;
+  background: var(--sl-sheet);
+  border: 1px solid var(--sl-border);
+  border-radius: 10px;
+  color: var(--sl-text);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+:root[class] #pagination .previous_page button:hover,
+:root[class] #pagination .next_page button:hover {
+  background: var(--sl-raised);
+  filter: none;
+}
+
+:root[class] #pagination button svg {
+  width: 15px;
+  height: 15px;
+}
+
+:root[class] #pagination .page_number,
+:root[class] #pagination .page_number_current {
+  min-width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: transparent !important;
+  color: var(--sl-text) !important;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+:root[class] #pagination .page_number:hover {
+  background: var(--sl-raised) !important;
+}
+
+:root[class] #pagination .page_number_current {
+  background: var(--sl-accent) !important;
+  color: var(--sl-on-accent) !important;
+  font-weight: 700;
+}
+
+/* ---- back to top ---- */
+:root[class] #backToTop {
+  left: auto;
+  inset-inline-end: 24px;
+  bottom: 24px;
+  border: 1px solid var(--sl-border);
+  border-radius: 12px;
+  background: var(--sl-sheet);
+}
+
+:root[class][dir="rtl"] #backToTop {
+  right: auto;
+}
+
+:root[class] #backToTop a {
+  display: flex;
+  padding: 10px;
+  color: var(--sl-text);
+}
+
+/* ---- one column below 1100px: the sidebar goes after the results ---- */
+@media (max-width: 1099.98px) {
+  :root[class] #main_results div#results {
+    grid-template:
+      "corrections" min-content
+      "answers" min-content
+      "urls" 1fr
+      "pagination" min-content
+      "sidebar" min-content
+      / minmax(0, var(--sl-col));
+    justify-content: start;
+  }
+}
+
+/* ---- phones ---- */
+@media (max-width: 759.98px) {
+  /* page links: previous, the current page and next; the other numbers would not fit */
+  :root[class] #pagination .numbered_pagination form:not(:has(.page_number_current)) {
+    display: none;
+  }
+
+  :root[class] #main_results div#results {
+    margin: 18px var(--sl-pad) 40px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root[class] .result {
+    margin: 0;
+    width: auto;
+    padding-bottom: 20px;
+    background: none;
+    border: 0;
+  }
+
+  :root[class] .result .url_wrapper {
+    font-size: 0.8125rem;
+  }
+
+  :root[class] .result .content {
+    font-size: 0.9375rem;
+  }
+
+  :root[class] .result:has(> a.thumbnail_link) {
+    padding-inline-end: 0;
+    min-height: 0;
+  }
+
+  :root[class] .result > a.thumbnail_link {
+    position: static;
+    float: inline-end;
+    width: 96px;
+    height: 64px;
+    margin: 4px 0 4px 12px;
+  }
+
+  :root[class] #backToTop {
+    display: none;
+  }
+}
+
+/* ---- the "Center alignment" preference: the results block sits mid-window ----
+   Safelight widens the wordmark column instead of using SearXNG's centred flex layout,
+   whose rules (two ids deep) are undone here. */
+@media (min-width: 1100px) {
+  :root.center-alignment-yes {
+    --sl-logo-w: max(160px, calc((100vw - var(--sl-col) - var(--sl-side) - 72px) / 2 - var(--sl-pad) - var(--sl-gap)));
+  }
+}
+
+:root[class].center-alignment-yes #main_results {
+  display: block;
+}
+
+:root[class].center-alignment-yes #main_results #search {
+  display: grid;
+  width: auto;
+}
+
+:root[class].center-alignment-yes #main_results #sidebar {
+  margin: 0;
+}
+
+:root[class].center-alignment-yes #main_results #results #backToTop {
+  left: auto;
+  right: 24px;
+}
+
+:root[class][dir="rtl"].center-alignment-yes #main_results #results #backToTop {
+  right: auto;
+  left: 24px;
+}
+
+/* ---- very large windows (2560 x 1440 and up): a wider column and larger type ---- */
+@media (min-width: 2200px) {
+  :root[class] {
+    --sl-col: 680px;
+    --sl-side: 380px;
+  }
+
+  :root[class] .result h3 {
+    font-size: 1.4375rem;
+  }
+
+  :root[class] .result .content {
+    font-size: 1.0625rem;
+  }
+
+  :root[class] .result .url_wrapper {
+    font-size: 0.9375rem;
+  }
+}

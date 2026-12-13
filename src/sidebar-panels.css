@@ -1,0 +1,320 @@
+/* Right-hand column: infobox, suggestions, engine messages, search URL, downloads */
+
+:root[class] #main_results #sidebar {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--sl-text);
+  font-size: 0.9375rem;
+}
+
+:root[class] #results #sidebar *:first-child {
+  margin-top: 0;
+}
+
+/* collapsible sections: no rules between them, quiet headings */
+:root[class] #sidebar .sidebar-collapsible {
+  border: 0;
+  padding: 0;
+}
+
+:root[class] #sidebar-end-collapsible {
+  display: none;
+}
+
+:root[class] #sidebar summary.title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--sl-serif);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  color: var(--sl-heading);
+}
+
+:root[class] #sidebar summary.title::-webkit-details-marker {
+  display: none;
+}
+
+:root[class] #sidebar summary.title::after {
+  content: "";
+  width: 13px;
+  height: 13px;
+  background-color: var(--sl-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.15s;
+}
+
+:root[class] #sidebar details[open] > summary.title::after {
+  transform: rotate(180deg);
+}
+
+/* ---- infobox: its own heading replaces the "Info" toggle ---- */
+:root[class] #infoboxes > details > summary.title {
+  display: none;
+}
+
+:root[class] #infoboxes details:not([open])::details-content {
+  content-visibility: visible;
+}
+
+:root[class] #sidebar .infobox {
+  margin: 0;
+  padding: 20px 22px 18px;
+  background: var(--sl-sheet);
+  border: 1px solid var(--sl-rule);
+  border-radius: 14px;
+  font-size: 0.96875rem;
+  line-height: 1.55;
+}
+
+:root[class] #sidebar .infobox h2.title {
+  margin: 0 0 8px;
+  font-family: var(--sl-serif);
+  font-size: 1.6875rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--sl-heading);
+}
+
+:root[class] #sidebar .infobox img {
+  display: block;
+  float: none;
+  width: 100%;
+  max-width: 100%;
+  max-height: 180px;
+  margin: 0 0 14px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+:root[class] #sidebar .infobox h2.title + img {
+  order: -1;
+}
+
+:root[class] #sidebar .infobox p {
+  margin: 0;
+}
+
+:root[class] #sidebar .infobox .attributes {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 16px;
+  margin: 14px 0 0;
+  font-size: 0.90625rem;
+}
+
+:root[class] #sidebar .infobox .attributes dl {
+  display: contents;
+}
+
+:root[class] #sidebar .infobox .attributes dt,
+:root[class] #sidebar .infobox .attributes dd {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+:root[class] #sidebar .infobox .attributes dt {
+  color: var(--sl-muted);
+}
+
+:root[class] #sidebar .infobox .urls ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+:root[class] #sidebar .infobox .urls a,
+:root[class] #infoboxes .infobox .url a {
+  font-size: 0.90625rem;
+  color: var(--sl-link);
+}
+
+:root[class] #infoboxes form {
+  min-width: 0;
+}
+
+/* infobox with the picture first, as a card */
+:root[class] #sidebar .infobox {
+  display: flex;
+  flex-direction: column;
+}
+
+:root[class] #sidebar .infobox > img {
+  order: -1;
+}
+
+/* ---- suggestions: always listed where the browser allows ---- */
+:root[class] #suggestions .wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+:root[class] #suggestions .wrapper li::marker {
+  content: none;
+}
+
+:root[class] #suggestions .wrapper form {
+  display: block;
+}
+
+:root[class] #suggestions input.suggestion,
+:root[class] #suggestions input[type="submit"] {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--sl-link);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  text-align: start;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:root[class] #suggestions input.suggestion:hover {
+  color: var(--sl-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  filter: none;
+}
+
+@supports selector(::details-content) {
+  :root[class] #suggestions details:not([open])::details-content {
+    content-visibility: visible;
+  }
+
+  :root[class] #suggestions summary.title {
+    pointer-events: none;
+  }
+
+  :root[class] #suggestions summary.title::after {
+    display: none;
+  }
+}
+
+/* ---- response time and engine messages: small and collapsed ---- */
+:root[class] #engines_msg summary.title {
+  font-family: var(--sl-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--sl-muted);
+}
+
+:root[class] #engines_msg summary.title:hover {
+  color: var(--sl-text);
+}
+
+:root[class] #engines_msg table {
+  margin: 10px 0 0;
+  border-collapse: collapse;
+  font-size: 0.84375rem;
+}
+
+:root[class] #engines_msg td {
+  padding: 4px 16px 4px 0;
+  text-align: start;
+  vertical-align: middle;
+}
+
+:root[class] #engines_msg .engine-name {
+  width: auto;
+}
+
+:root[class] #engines_msg .engine-name a {
+  color: var(--sl-url);
+}
+
+:root[class] #engines_msg .response-error {
+  color: var(--sl-error);
+}
+
+:root[class] #engines_msg .bar-chart-value {
+  display: inline-block;
+  min-width: 2.5em;
+  color: var(--sl-muted);
+}
+
+:root[class] #engines_msg .bar-chart-graph {
+  display: inline-block;
+  width: 80px;
+  height: 4px;
+  margin-inline-start: 6px;
+  vertical-align: middle;
+  border-radius: 2px;
+  background: var(--sl-rule);
+  overflow: hidden;
+}
+
+:root[class] #engines_msg .bar-chart-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sl-muted);
+}
+
+/* with no results, SearXNG opens the engine messages; keep them calm */
+:root[class] #engines_msg details[open] > summary.title {
+  color: var(--sl-url);
+}
+
+/* ---- search URL and downloads (only when enabled by the instance) ---- */
+:root[class] #search_url .title,
+:root[class] #apis .title {
+  font-family: var(--sl-sans);
+  font-size: 0.8125rem;
+  color: var(--sl-muted);
+}
+
+:root[class] #search_url pre,
+:root[class] .selectable_url pre {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  background: var(--sl-sheet);
+  border: 1px solid var(--sl-rule);
+  border-radius: 8px;
+  color: var(--sl-text);
+  font-family: var(--sl-mono);
+  font-size: 0.8125rem;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+:root[class] #apis .wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:root[class] #apis input[type="submit"] {
+  padding: 6px 12px;
+  background: var(--sl-sheet);
+  border: 1px solid var(--sl-border);
+  color: var(--sl-text);
+  font-weight: 400;
+  font-size: 0.875rem;
+}

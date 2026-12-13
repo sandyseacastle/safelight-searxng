@@ -1,0 +1,7 @@
+# local test instances, screenshots and logs (dev/)
+build/
+dev/media/
+dev/engine/safelight_fixtures_spec.py
+__pycache__/
+*.pyc
+.venv/

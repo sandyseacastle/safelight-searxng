@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  # SearXNG changes its markup from time to time: test against its latest code every week
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install tinycss2
+      - name: Build dist/
+        run: python3 scripts/build.py
+      - name: dist/ matches src/
+        run: |
+          git add -N dist/
+          git diff --exit-code --stat -- dist/ || {
+            echo "::error::dist/ is out of date. Run python3 scripts/build.py and commit the result."
+            exit 1
+          }
+      - name: Shell scripts
+        run: shellcheck install/apply.sh dev/up.sh
+
+  test:
+    # a real SearXNG with offline sample results; every page, style and screen size
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: SearXNG
+        run: |
+          git clone --depth 1 https://github.com/searxng/searxng ../searxng
+          pip install -r ../searxng/requirements.txt
+      - name: Test tools
+        run: |
+          pip install -r dev/requirements.txt
+          python3 -m playwright install --with-deps chromium
+      - name: Start SearXNG (stock, Safelight, left bar)
+        run: sh dev/up.sh ../searxng
+      - name: Check the main layout
+        run: python3 dev/shoot.py --url http://127.0.0.1:8888 --out build/shots --strict > build/shots.json
+      - name: Check the left-bar layout
+        run: python3 dev/shoot.py --url http://127.0.0.1:8889 --out build/shots-sidebar --strict > build/shots-sidebar.json
+      - name: Check the userstyle
+        run: python3 dev/check_userstyle.py
+      - name: Logs
+        if: failure()
+        run: tail -n 50 build/logs/*.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: |
+            build/shots
+            build/shots-sidebar
+            build/userstyle-check
+            build/*.json
+
+  docker:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        layout: [top, sidebar]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build on the official SearXNG image
+        run: docker build -f docker/Dockerfile --build-arg SAFELIGHT_LAYOUT=${{ matrix.layout }} -t safelight-test .
+      - name: Theme is in the stylesheet
+        run: |
+          docker run --rm --entrypoint sh safelight-test -c '
+            css=/usr/local/searxng/searx/static/themes/simple/sxng-ltr.min.css
+            test "$(grep -c safelight:start "$css")" = 1
+            test -f /usr/local/searxng/searx/static/themes/simple/safelight-fonts/newsreader.woff2
+            test ! -e "$css.gz"'
+      - name: SearXNG starts and serves the theme
+        run: |
+          docker run -d --name sx -p 8080:8080 -e SEARXNG_SECRET=ci-only safelight-test
+          for i in $(seq 1 60); do curl -fs http://127.0.0.1:8080/healthz && break; sleep 1; done
+          curl -fs http://127.0.0.1:8080/static/themes/simple/sxng-ltr.min.css | grep -q "Safelight"
+      - name: Logs
+        if: failure()
+        run: docker logs sx || true

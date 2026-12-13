@@ -1,0 +1,680 @@
+/* Layouts for the other result types: images, videos, music, map, IT,
+   science, files and social media. */
+
+/* ================= images ================= */
+:root[class] #main_results div#results.only_template_images {
+  display: block;
+  margin: 18px var(--sl-pad) 40px var(--sl-pad);
+}
+
+:root[class] #main_results div#results.only_template_images #urls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+:root[class] #main_results div#results.only_template_images #urls::after {
+  content: "";
+  flex-grow: 10;
+}
+
+:root[class] #main_results div#results.only_template_images #sidebar {
+  display: none;
+}
+
+:root[class] .result-images {
+  position: relative;
+  flex-grow: 1;
+  height: 168px;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 8px;
+  overflow: visible;
+  background: none;
+}
+
+:root[class] .result-images > a {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--sl-raised);
+}
+
+:root[class] .result-images img.image_thumbnail {
+  display: block;
+  width: 100%;
+  min-width: 80px;
+  height: 100%;
+  object-fit: cover;
+  background: var(--sl-raised);
+}
+
+/* title, site and size appear on hover or keyboard focus */
+:root[class] .result-images span.title,
+:root[class] .result-images span.source {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: auto;
+  padding: 0 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+:root[class] .result-images span.title {
+  bottom: 26px;
+  padding-top: 22px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--sl-strong);
+  background: linear-gradient(to top, var(--sl-scrim), transparent);
+}
+
+:root[class] .result-images span.source {
+  bottom: 0;
+  padding-bottom: 8px;
+  font-size: 0.8125rem;
+  color: var(--sl-url);
+  background: var(--sl-scrim);
+}
+
+:root[class] .result-images .image_resolution {
+  top: 8px;
+  right: 8px;
+  bottom: auto;
+  left: auto;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--sl-scrim);
+  color: var(--sl-strong);
+  font-size: 0.75rem;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+:root[class] .result-images > a:hover span,
+:root[class] .result-images > a:focus-visible span {
+  opacity: 1;
+}
+
+:root[class] .result-images > a:focus-visible {
+  outline-offset: 2px;
+}
+
+/* the picture whose details are open */
+:root[class] article.result-images[data-vim-selected] {
+  background: none;
+  box-shadow: none;
+}
+
+:root[class] article.result-images[data-vim-selected] > a {
+  outline: 2px solid var(--sl-accent);
+  outline-offset: 2px;
+}
+
+:root[class] #main_results article.result-images[data-vim-selected] .image_thumbnail {
+  filter: none;
+}
+
+:root[class] article.result-images[data-vim-selected]::before {
+  content: none;
+}
+
+/* details panel on the right */
+:root[class] #main_results #results.image-detail-open.only_template_images {
+  width: auto !important;
+  margin-inline-end: calc(400px + var(--sl-pad));
+}
+
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail {
+  position: fixed;
+  /* below the header until the page scrolls (SearXNG adds .scrolling past 100px) */
+  top: 116px;
+  bottom: 0;
+  left: auto;
+  right: auto;
+  inset-inline-end: 0;
+  width: 400px;
+  box-sizing: border-box;
+  padding: 64px 22px 22px;
+  background: var(--sl-sheet);
+  border: 0;
+  border-inline-start: 1px solid var(--sl-rule);
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail a.result-images-source {
+  flex: 0 0 auto;
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--sl-raised);
+}
+
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail a.result-images-source img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 360px);
+  object-fit: contain;
+}
+
+:root[class] #results.image-detail-open.scrolling article.result-images[data-vim-selected] .detail {
+  top: 0;
+}
+
+:root[class] #main_results #results.only_template_images.image-detail-open #backToTop {
+  left: auto !important;
+  right: calc(400px + 24px) !important;
+}
+
+:root[class][dir="rtl"] #main_results #results.only_template_images.image-detail-open #backToTop {
+  right: auto !important;
+  left: calc(400px + 24px) !important;
+}
+
+/* close, previous and next */
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail a.result-detail-close,
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail a.result-detail-previous,
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail a.result-detail-next {
+  position: absolute;
+  top: 16px;
+  left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--sl-url);
+  filter: none;
+}
+
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail a.result-detail-close { inset-inline-end: 14px; }
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail a.result-detail-next { inset-inline-end: 52px; }
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail a.result-detail-previous { inset-inline-end: 90px; }
+
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail a.result-detail-close:hover,
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail a.result-detail-previous:hover,
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail a.result-detail-next:hover {
+  background: var(--sl-raised);
+  color: var(--sl-strong);
+  filter: none;
+}
+
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail a svg {
+  width: 18px;
+  height: 18px;
+}
+
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail .result-images-labels {
+  height: auto;
+  margin-top: 18px;
+  color: var(--sl-text);
+}
+
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail .result-images-labels h4 {
+  height: auto;
+  margin: 0 0 6px;
+  font-family: var(--sl-serif);
+  font-size: 1.3125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--sl-heading);
+  white-space: normal;
+  overflow: visible;
+}
+
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail .result-images-labels p {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 16px;
+  margin: 0 0 7px;
+  font-size: 0.875rem;
+  color: var(--sl-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail .result-images-labels p span {
+  width: auto;
+  color: var(--sl-muted);
+}
+
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail .result-images-labels p.result-content,
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail .result-images-labels p.result-content:hover {
+  display: block;
+  height: auto;
+  overflow: visible !important;
+  background: none;
+  margin-bottom: 14px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  white-space: normal;
+}
+
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail .result-images-labels p > a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail .result-images-labels hr {
+  margin: 0 0 14px;
+  border: 0;
+  border-top: 1px solid var(--sl-rule);
+}
+
+/* SearXNG shows paragraphs with no value as a blank line; hide them */
+:root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail .result-images-labels p:not(:has(span)):not(.result-content) {
+  display: none;
+}
+
+@media (max-width: 1099.98px) {
+  :root[class] #main_results #results.image-detail-open.only_template_images {
+    margin-inline-end: var(--sl-pad);
+  }
+
+  :root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail {
+    top: 0;
+    width: auto;
+    inset-inline-start: 0;
+    border: 0;
+  }
+}
+
+@media (max-width: 759.98px) {
+  :root[class] .result-images {
+    height: 120px;
+  }
+}
+
+/* ================= videos: thumbnail on the left ================= */
+:root[class] .result-videos {
+  min-height: 108px;
+  padding-inline-start: 214px;
+}
+
+:root[class] .result-videos a.thumbnail_link {
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 0;
+  float: none;
+  width: 192px !important;
+  height: 108px;
+  aspect-ratio: auto !important;
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--sl-raised);
+}
+
+:root[class] .result-videos .altlink {
+  display: inline-block;
+  margin: 0 0 3px;
+}
+
+:root[class] .result-videos .altlink a {
+  margin: 0;
+}
+
+:root[class] .result-videos .content {
+  -webkit-line-clamp: 2;
+  font-size: 0.9375rem;
+}
+
+:root[class] .result-videos .embedded-video,
+:root[class] .result .embedded-content {
+  margin-top: 12px;
+}
+
+:root[class] .result .embedded-video iframe,
+:root[class] .result .embedded-content iframe {
+  width: 100%;
+  border: 1px solid var(--sl-rule);
+  border-radius: 10px;
+}
+
+/* ================= music: square cover on the left ================= */
+:root[class] .result.category-music:has(> a.thumbnail_link) {
+  min-height: 78px;
+  padding-inline-end: 0;
+  padding-inline-start: 90px;
+}
+
+:root[class] .result.category-music > a.thumbnail_link {
+  top: 3px;
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  width: 72px;
+  height: 72px;
+}
+
+:root[class] .result.category-music .content {
+  -webkit-line-clamp: 2;
+  font-size: 0.9375rem;
+}
+
+/* a quieter length label on the small cover */
+:root[class] .result.category-music > a.thumbnail_link .thumbnail_length {
+  right: 3px;
+  bottom: 3px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+
+:root[class][dir="rtl"] .result.category-music > a.thumbnail_link .thumbnail_length {
+  right: auto;
+  left: 3px;
+}
+
+:root[class] .result.category-music .altlink {
+  display: inline-block;
+  margin: 0 0 3px;
+}
+
+/* ================= news ================= */
+:root[class] .result.category-news .published_date {
+  float: inline-start;
+  margin-inline-end: 8px;
+  margin-bottom: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+:root[class] .result.category-news .content {
+  display: block;
+  -webkit-line-clamp: unset;
+  font-size: 0.96875rem;
+}
+
+/* ================= map ================= */
+:root[class] .result-map table {
+  width: auto;
+  margin: 4px 0 8px;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+:root[class] .result-map th,
+:root[class] .result-map td {
+  padding: 1px 16px 1px 0;
+  width: auto;
+  font-weight: 400;
+  text-align: start;
+  vertical-align: top;
+}
+
+:root[class] .result-map th {
+  color: var(--sl-muted);
+  white-space: nowrap;
+}
+
+:root[class] .result-map td br {
+  display: none;
+}
+
+:root[class] .result-map td [itemprop="streetAddress"]::after {
+  content: ", ";
+}
+
+:root[class] .result-map .osm-map-box {
+  height: 240px;
+  margin-top: 12px;
+  border: 1px solid var(--sl-rule);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* ================= IT: packages and code ================= */
+:root[class] .result .attributes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+:root[class] .result .attributes > div {
+  display: inline;
+}
+
+/* SearXNG lays these out as a table; Safelight runs them on as label-value pairs */
+:root[class] .result .attributes > div > span {
+  display: inline;
+  min-width: 0;
+  padding: 0;
+}
+
+:root[class] .result .attributes > div > span:first-child {
+  margin-inline-end: 4px;
+  color: var(--sl-muted);
+  font-weight: 400;
+}
+
+:root[class] .result .attributes > div > span:last-child {
+  color: var(--sl-url);
+}
+
+:root[class] .result .attributes strong {
+  font-weight: 700;
+  color: var(--sl-text);
+}
+
+:root[class] .result .attributes code {
+  font-family: var(--sl-mono);
+  font-size: 0.84375rem;
+  color: var(--sl-strong);
+  background: none;
+}
+
+:root[class] .result-packages .attributes .result_project {
+  flex-basis: 100%;
+}
+
+:root[class] .result-packages .attributes .result_project > span:first-child {
+  display: none;
+}
+
+:root[class] .result-packages .attributes .result_project a {
+  font-weight: 700;
+}
+
+:root[class] .result-code .content {
+  font-size: 0.90625rem;
+  color: var(--sl-muted);
+}
+
+:root[class] .result .codelines {
+  margin: 10px 0 0;
+  padding: 12px 0;
+  background: var(--sl-rail);
+  border: 1px solid var(--sl-rule);
+  border-radius: 10px;
+  /* long lines scroll sideways (trackpad or shift + wheel) without showing a scrollbar */
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+:root[class] .result .codelines::-webkit-scrollbar {
+  display: none;
+}
+
+:root[class] .result .codelines pre {
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 0 14px 0 0;
+  box-sizing: border-box;
+  background: none;
+  font-family: var(--sl-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--sl-text);
+  white-space: pre;
+}
+
+:root[class] .result .codelines code {
+  font-family: inherit;
+  background: none;
+}
+
+:root[class] .result .codelines .linenos {
+  display: inline-block;
+  width: 44px;
+  padding-inline-end: 14px;
+  box-sizing: border-box;
+  text-align: end;
+  color: var(--sl-code-comment);
+  user-select: none;
+}
+
+:root[class] .result .codelines .hll {
+  background: var(--sl-raised);
+}
+
+:root[class] .result .codelines .k,
+:root[class] .result .codelines .kn,
+:root[class] .result .codelines .kd,
+:root[class] .result .codelines .kr,
+:root[class] .result .codelines .kc,
+:root[class] .result .codelines .ow {
+  color: var(--sl-code-keyword);
+}
+
+:root[class] .result .codelines .s,
+:root[class] .result .codelines .s1,
+:root[class] .result .codelines .s2,
+:root[class] .result .codelines .sd,
+:root[class] .result .codelines .sb,
+:root[class] .result .codelines .sa {
+  color: var(--sl-code-string);
+}
+
+:root[class] .result .codelines .mi,
+:root[class] .result .codelines .mf,
+:root[class] .result .codelines .m {
+  color: var(--sl-code-number);
+}
+
+:root[class] .result .codelines .c,
+:root[class] .result .codelines .c1,
+:root[class] .result .codelines .cm {
+  color: var(--sl-code-comment);
+  font-style: italic;
+}
+
+:root[class] .result .codelines .nf,
+:root[class] .result .codelines .nc {
+  color: var(--sl-strong);
+}
+
+/* ================= science ================= */
+:root[class] .result-paper .attributes {
+  margin: 2px 0 6px;
+}
+
+:root[class] .result-paper .comments {
+  font-size: 0.875rem;
+  color: var(--sl-muted);
+}
+
+/* ================= files and torrents ================= */
+:root[class] .result-file .attributes {
+  margin-top: 6px;
+}
+
+:root[class] .result-torrent .stat {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 6px 18px 0 0;
+  font-size: 0.875rem;
+  color: var(--sl-muted);
+}
+
+:root[class] .result-torrent .stat svg {
+  width: 15px;
+  height: 15px;
+  color: var(--sl-muted);
+}
+
+:root[class] .result-torrent .stat .badge {
+  margin-inline-end: 10px;
+  padding: 0;
+  background: none;
+  color: var(--sl-text);
+  font-size: inherit;
+}
+
+:root[class] .result-torrent .altlink {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+/* ================= social media: the post's numbers as one quiet line ================= */
+:root[class] .result .result_inner > div.highlight {
+  margin: 0 0 3px;
+  font-size: 0.84375rem;
+  font-weight: 400;
+  color: var(--sl-muted);
+}
+
+/* ================= key-value results ================= */
+:root[class] .result-keyvalue table {
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+:root[class] .result-keyvalue th,
+:root[class] .result-keyvalue td {
+  padding: 4px 16px 4px 0;
+  text-align: start;
+  border-bottom: 1px solid var(--sl-rule);
+}
+
+@media (max-width: 759.98px) {
+  :root[class] .result-videos {
+    padding-inline-start: 0;
+    min-height: 0;
+  }
+
+  :root[class] .result-videos a.thumbnail_link {
+    position: static;
+    float: inline-end;
+    width: 120px;
+    height: 68px;
+    margin: 4px 0 4px 12px;
+  }
+
+  :root[class] .result.category-music:has(> a.thumbnail_link) {
+    padding-inline-start: 72px;
+  }
+
+  :root[class] .result.category-music > a.thumbnail_link {
+    position: absolute;
+    float: none;
+    width: 56px;
+    height: 56px;
+    margin: 0;
+  }
+}

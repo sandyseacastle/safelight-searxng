@@ -1,0 +1,19 @@
+# Use Safelight with SearXNG's own docker-compose.yml
+# (https://github.com/searxng/searxng/tree/master/container).
+#
+# 1. Clone this repository next to that docker-compose.yml, as ./safelight
+# 2. Copy this file next to docker-compose.yml (Compose reads it automatically)
+# 3. docker compose up -d --build
+#
+# To update SearXNG later: docker compose build --pull && docker compose up -d
+
+services:
+  core:
+    image: searxng-safelight:${SEARXNG_VERSION:-latest}
+    build:
+      context: ./safelight
+      dockerfile: docker/Dockerfile
+      args:
+        SEARXNG_VERSION: ${SEARXNG_VERSION:-latest}
+        # top or sidebar
+        SAFELIGHT_LAYOUT: top

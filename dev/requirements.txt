@@ -1,0 +1,7 @@
+# Building dist/ from src/
+tinycss2>=1.2
+# Rebuilding fonts/ (scripts/fonts.py)
+fonttools[woff]>=4.47
+# Local test instances, screenshots and checks (dev/)
+playwright>=1.45
+pillow>=10

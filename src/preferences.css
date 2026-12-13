@@ -1,0 +1,505 @@
+/* Preferences: tabs, one row per setting, the engines table, save and reset */
+
+:root[class] #main_preferences.page_with_header {
+  width: auto;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 18px var(--sl-pad) 56px;
+  box-sizing: content-box;
+}
+
+/* SearXNG's logo picture becomes the wordmark */
+:root[class] .page_with_header > a:has(> img.logo) {
+  display: inline-block;
+  margin: 0 0 22px;
+  font-family: var(--sl-serif);
+  font-size: 1.625rem;
+  line-height: 46px;
+  letter-spacing: -0.02em;
+  color: var(--sl-heading);
+  text-decoration: none;
+}
+
+:root[class] .page_with_header > a:has(> img.logo)::after {
+  content: "SearXNG";
+}
+
+:root[class] .page_with_header > a > img.logo {
+  display: none;
+}
+
+:root[class] .page_with_header > h1 {
+  margin: 0 0 18px;
+  font-family: var(--sl-serif);
+  font-size: 2.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--sl-heading);
+}
+
+:root[class] .page_with_header #links_on_top {
+  top: 29px;
+}
+
+/* ---- tabs ---- */
+:root[class] #main_preferences .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+}
+
+:root[class] #main_preferences .tabs > label,
+:root[class] body #main_preferences .tabs > input:checked ~ label {
+  order: 1;
+  margin: 0;
+  padding: 10px 12px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sl-muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+:root[class] #main_preferences .tabs > label:hover {
+  color: var(--sl-text);
+  border: 0;
+}
+
+:root[class] #main_preferences .tabs > input:checked + label,
+:root[class] body #main_preferences .tabs > input:checked + label {
+  color: var(--sl-strong);
+  font-weight: 700;
+  border: 0;
+  box-shadow: inset 0 -2px 0 var(--sl-accent);
+}
+
+:root[class] #main_preferences .tabs > input:focus-visible + label {
+  outline: 2px solid var(--sl-focus);
+  outline-offset: -4px;
+}
+
+:root[class] #main_preferences .tabs > section {
+  order: 2;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 0 0;
+  border-top: 1px solid var(--sl-rule);
+  box-sizing: border-box;
+}
+
+/* ---- one row per setting: name and description on the left, control on the right ---- */
+:root[class] #main_preferences fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "legend value"
+    "description value";
+  column-gap: 32px;
+  align-items: center;
+  margin: 0;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--sl-rule);
+}
+
+:root[class] #main_preferences fieldset > legend {
+  grid-area: legend;
+  float: left;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--sl-heading);
+}
+
+:root[class] #main_preferences fieldset > .value {
+  grid-area: value;
+  float: none;
+  width: auto;
+  margin: 0;
+  justify-self: end;
+}
+
+:root[class] #main_preferences fieldset > .description {
+  grid-area: description;
+  float: none;
+  width: auto;
+  max-width: 56ch;
+  margin: 3px 0 0;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--sl-muted);
+}
+
+:root[class] #main_preferences .value select {
+  width: auto;
+  min-width: 200px;
+  max-width: 280px;
+  margin: 0;
+}
+
+:root[class] #main_preferences .value select:focus,
+:root[class] #main_preferences .value input:focus {
+  box-shadow: none;
+}
+
+:root[class] #main_preferences input[type="text"],
+:root[class] #main_preferences input[type="search"] {
+  width: 220px;
+  height: 38px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid var(--sl-border);
+  border-radius: 8px;
+  background: var(--sl-sheet);
+  color: var(--sl-text);
+  font: inherit;
+  font-size: 0.90625rem;
+}
+
+/* default categories, shown as chips with their icons */
+:root[class] #main_preferences fieldset:has(#categories) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "legend" "value";
+}
+
+:root[class] #main_preferences #categories {
+  grid-area: value;
+  margin: 10px 0 0;
+}
+
+:root[class] #main_preferences #categories_container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: auto;
+}
+
+:root[class] #main_preferences .category {
+  margin: 0;
+}
+
+:root[class] #main_preferences .category_checkbox label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px !important;
+  border: 1px solid var(--sl-border) !important;
+  border-radius: 8px;
+  color: var(--sl-muted);
+  font-size: 0.875rem;
+  text-transform: none;
+}
+
+:root[class] #main_preferences .category_checkbox label svg {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+}
+
+:root[class] #main_preferences .category_checkbox input:checked + label {
+  border-color: var(--sl-border-strong) !important;
+  background: var(--sl-raised);
+  color: var(--sl-strong);
+}
+
+/* ---- engines tab ---- */
+:root[class] #main_preferences section > p {
+  margin: 16px 0 10px;
+  color: var(--sl-url);
+  font-size: 0.9375rem;
+}
+
+/* the category tabs inside the engines tab are chips */
+:root[class] #main_preferences .tabs .tabs {
+  gap: 4px;
+}
+
+:root[class] #main_preferences .tabs .tabs > label,
+:root[class] body #main_preferences .tabs .tabs > input:checked ~ label {
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  box-shadow: none;
+}
+
+:root[class] #main_preferences .tabs .tabs > label::first-letter {
+  text-transform: uppercase;
+}
+
+:root[class] #main_preferences .tabs .tabs > label#tab-label-category_it {
+  text-transform: uppercase;
+}
+
+:root[class] #main_preferences .tabs .tabs > input:checked + label,
+:root[class] body #main_preferences .tabs .tabs > input:checked + label {
+  background: var(--sl-raised);
+  border-color: var(--sl-border-strong);
+  color: var(--sl-strong);
+  font-weight: 400;
+  box-shadow: none;
+}
+
+:root[class] #main_preferences .tabs .tabs > section {
+  padding-top: 12px;
+  border-top: 0;
+}
+
+:root[class] #main_preferences #toggle-all-engines-container {
+  display: flex;
+  gap: 8px;
+  width: auto;
+  margin: 0 0 12px;
+}
+
+:root[class] #main_preferences #toggle-all-engines-container .button {
+  padding: 7px 12px;
+  background: transparent;
+  border: 1px solid var(--sl-border);
+  border-radius: 8px;
+  color: var(--sl-text);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+:root[class] #main_preferences #toggle-all-engines-container .button:hover {
+  background: var(--sl-raised);
+  filter: none;
+}
+
+:root[class] #main_preferences table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+:root[class] #main_preferences table th,
+:root[class] #main_preferences table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--sl-rule);
+  text-align: start;
+  vertical-align: middle;
+  background: none;
+}
+
+:root[class] #main_preferences table tr:first-child th {
+  padding-top: 8px;
+  border-bottom-color: var(--sl-border);
+  color: var(--sl-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+:root[class] #main_preferences table.striped tr:nth-child(even) th,
+:root[class] #main_preferences table.striped tr:nth-child(even) td {
+  background: none;
+}
+
+:root[class] #main_preferences table tr:hover > td,
+:root[class] #main_preferences table tr:hover > th.name {
+  background: var(--sl-sheet);
+}
+
+:root[class] #main_preferences table th.name {
+  font-weight: 700;
+  color: var(--sl-heading);
+  position: relative;
+}
+
+:root[class] #main_preferences table th.name label {
+  cursor: pointer;
+}
+
+:root[class] #main_preferences tr.pref-group th {
+  padding-top: 16px;
+  background: none;
+  color: var(--sl-muted);
+  font-weight: 700;
+}
+
+:root[class] #main_preferences .bang {
+  padding: 1px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--sl-raised);
+  color: var(--sl-url);
+  font-family: var(--sl-mono);
+  font-size: 0.78125rem;
+}
+
+:root[class] #main_preferences table td.success,
+:root[class] #main_preferences table td.warning,
+:root[class] #main_preferences table td.danger {
+  background: none;
+}
+
+:root[class] #main_preferences table td.warning {
+  color: var(--sl-warning);
+}
+
+:root[class] #main_preferences table td.danger,
+:root[class] #main_preferences table td.danger a {
+  color: var(--sl-error);
+}
+
+:root[class] #main_preferences td:has(> .stacked-bar-chart) {
+  white-space: nowrap;
+}
+
+:root[class] #main_preferences .stacked-bar-chart-value {
+  position: static;
+  display: inline-block;
+  width: 2.5em;
+  padding: 0;
+  text-align: end;
+}
+
+:root[class] #main_preferences .stacked-bar-chart {
+  display: inline-flex;
+  width: 64px;
+  height: 4px;
+  margin-inline-start: 8px;
+  vertical-align: middle;
+  border-radius: 2px;
+  background: var(--sl-rule);
+  overflow: hidden;
+}
+
+:root[class] #main_preferences .stacked-bar-chart > div {
+  height: 4px;
+}
+
+:root[class] #main_preferences .stacked-bar-chart-median {
+  background: var(--sl-muted);
+}
+
+:root[class] #main_preferences .stacked-bar-chart-rate80,
+:root[class] #main_preferences .stacked-bar-chart-rate95 {
+  background: var(--sl-border-strong);
+}
+
+:root[class] #main_preferences .engine-tooltip {
+  padding: 12px 14px;
+  background: var(--sl-sheet);
+  border: 1px solid var(--sl-border);
+  border-radius: 10px;
+  box-shadow: var(--sl-shadow);
+  color: var(--sl-text);
+  font-weight: 400;
+}
+
+:root[class] #main_preferences .scrollx {
+  overflow-x: auto;
+}
+
+/* cookies tab */
+:root[class] #main_preferences table.cookies td {
+  font-family: var(--sl-mono);
+  font-size: 0.8125rem;
+}
+
+:root[class] #main_preferences table.cookies > tbody > tr:nth-child(even) > td {
+  background: none;
+}
+
+/* ---- save, reset, back ---- */
+:root[class] #main_preferences #search_form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+:root[class] #main_preferences #search_form > .tabs,
+:root[class] #main_preferences #search_form > p.small_font,
+:root[class] #main_preferences #search_form > .dialog-warning-block {
+  flex-basis: 100%;
+}
+
+:root[class] #main_preferences p.small_font {
+  order: 4;
+  margin: 4px 0 0;
+  max-width: none;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--sl-muted);
+}
+
+:root[class] #main_preferences #search_form > input[type="submit"] {
+  order: 1;
+  margin-top: 18px;
+  padding: 10px 26px;
+}
+
+:root[class] #main_preferences .preferences_back {
+  order: 2;
+  float: none;
+  margin: 18px 0 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+:root[class] #main_preferences .preferences_back:last-of-type {
+  order: 3;
+  margin-inline-start: auto;
+}
+
+:root[class] #main_preferences .preferences_back a,
+:root[class] #main_preferences .preferences_back a:visited {
+  color: var(--sl-muted);
+  font-size: 0.9375rem;
+}
+
+:root[class] #main_preferences .preferences_back:last-of-type a {
+  color: var(--sl-text);
+}
+
+:root[class] #main_preferences .preferences_back a:hover {
+  color: var(--sl-strong);
+}
+
+/* answerers, plugins and other tables keep the same calm rows */
+:root[class] #main_preferences .tabs section > table:not(.table_engines) {
+  margin-top: 12px;
+}
+
+@media (max-width: 759.98px) {
+  :root[class] #main_preferences.page_with_header {
+    padding: 10px var(--sl-pad) 40px;
+  }
+
+  :root[class] .page_with_header > h1 {
+    font-size: 2.125rem;
+  }
+
+  :root[class] #main_preferences fieldset {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "legend"
+      "description"
+      "value";
+    row-gap: 10px;
+  }
+
+  :root[class] #main_preferences fieldset > .value {
+    justify-self: start;
+  }
+
+  :root[class] #main_preferences .tabs > label {
+    padding: 10px 10px 12px;
+  }
+}

@@ -1,0 +1,579 @@
+/* Search header: wordmark, search box, folded filters, category tabs.
+   On the results page the form becomes a grid; #search_header "dissolves"
+   (display: contents) so the filters, which sit outside it in SearXNG's
+   markup, can share a cell with the search box. */
+
+:root[class] #main_results #search {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--sl-logo-w) minmax(0, var(--sl-col)) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: var(--sl-gap);
+  align-items: center;
+  margin: 0;
+  padding: 16px var(--sl-pad) 0;
+  background: var(--sl-ground);
+  border-bottom: 1px solid var(--sl-rule);
+}
+
+:root[class] #main_results #search_header {
+  display: contents;
+}
+
+/* ---- wordmark: SearXNG's name set in type instead of the logo picture ---- */
+#search_logo {
+  padding: 0;
+}
+
+:root[class] #main_results #search_logo {
+  grid-column: 1;
+  grid-row: 1;
+  justify-content: flex-start;
+  align-self: center;
+  padding: 0;
+  text-decoration: none;
+}
+
+#search_logo svg {
+  display: none;
+}
+
+#search_logo span[hidden] {
+  display: inline !important;
+  font-family: var(--sl-serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--sl-heading);
+  font-variation-settings: "opsz" 48;
+}
+
+/* ---- search box ---- */
+:root[class] #search_view,
+:root[class] body.results_endpoint #search_view {
+  padding: 0;
+}
+
+:root[class] #main_results #search_view {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+:root[class] .search_box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  max-width: none;
+  height: var(--sl-box-h);
+  box-sizing: border-box;
+  padding: 0 4px 0 0;
+  background: var(--sl-sheet);
+  border: 1px solid var(--sl-border);
+  border-radius: 13px;
+  box-shadow: none;
+}
+
+:root[class] .search_box:focus-within {
+  border-color: var(--sl-border-strong);
+  box-shadow: 0 0 0 3px var(--sl-rule);
+}
+
+:root[class] #q {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0 8px 0 18px !important;
+  background: transparent;
+  border: 0;
+  border-radius: 13px 0 0 13px;
+  color: var(--sl-strong);
+  font: inherit;
+  font-size: 1.0625rem;
+}
+
+:root[class][dir="rtl"] #q {
+  padding: 0 18px 0 8px !important;
+  border-radius: 0 13px 13px 0;
+}
+
+#q::placeholder {
+  color: var(--sl-muted);
+  opacity: 1;
+}
+
+:root[class] #q:focus,
+:root[class] #q:focus-visible {
+  outline: none;
+}
+
+:root[class] #clear_search,
+:root[class] #send_search {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+:root[class] #clear_search {
+  background: transparent;
+  color: var(--sl-muted);
+}
+
+:root[class] #clear_search:hover {
+  background: var(--sl-raised);
+  color: var(--sl-strong);
+}
+
+:root[class] #send_search {
+  background: var(--sl-accent);
+  color: var(--sl-on-accent);
+}
+
+:root[class] #send_search:hover {
+  background: var(--sl-accent);
+  color: var(--sl-on-accent);
+  filter: brightness(1.07);
+}
+
+#clear_search svg,
+#send_search svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* SearXNG lifts the clear button to z-index 1000; keep it under the open filters panel */
+:root[class] #main_results #clear_search {
+  z-index: auto;
+}
+
+/* leave room between clear and search for the filters button */
+:root[class] #main_results #send_search {
+  margin-inline-start: 40px;
+}
+
+/* ---- filters: one button, opening a small panel on hover or keyboard focus ---- */
+:root[class] #main_results .search_filters {
+  /* explicit end lines: for an absolutely positioned grid item "auto" means the container's edge */
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+  position: absolute;
+  top: calc((var(--sl-box-h) - 36px) / 2);
+  inset-inline-end: 42px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 260px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 44px 12px 12px;
+  overflow: visible;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  /* only the 36px button in the top corner shows until the panel opens */
+  clip-path: inset(0 0 calc(100% - 36px) calc(100% - 36px) round 9px);
+}
+
+:root[class][dir="rtl"] #main_results .search_filters {
+  clip-path: inset(0 calc(100% - 36px) calc(100% - 36px) 0 round 9px);
+}
+
+:root[class] #main_results .search_filters::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  inset-inline-end: -1px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background-color: var(--sl-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round'%3E%3Cpath d='M4 5h16l-6 7.5V19l-4-2v-4.5z'/%3E%3C/svg%3E") center / 17px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round'%3E%3Cpath d='M4 5h16l-6 7.5V19l-4-2v-4.5z'/%3E%3C/svg%3E") center / 17px no-repeat;
+  cursor: pointer;
+}
+
+/* a dot on the button when the time range is not "Anytime" */
+:root[class] #main_results .search_filters:has(#time_range option:checked:not([value=""]))::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sl-accent);
+  box-shadow: 0 0 0 2px var(--sl-sheet);
+}
+
+:root[class] #main_results .search_filters:hover,
+:root[class] #main_results .search_filters:focus-within {
+  clip-path: none;
+  background: var(--sl-sheet);
+  border-color: var(--sl-border);
+  box-shadow: var(--sl-shadow);
+}
+
+:root[class] #main_results .search_filters:hover::before,
+:root[class] #main_results .search_filters:focus-within::before {
+  background-color: var(--sl-strong);
+}
+
+:root[class] #main_results .search_filters select {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+/* ---- category tabs ---- */
+:root[class] #main_results #categories {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  min-width: 0;
+  margin: 8px 0 0;
+  overflow-x: auto;
+  font-size: 0.9375rem;
+}
+
+:root[class] #categories_container {
+  display: flex;
+  gap: 2px;
+  width: max-content;
+}
+
+:root[class] #main_results .category,
+:root[class] #main_results .category_button,
+:root[class] #main_results .category_checkbox {
+  margin: 0;
+}
+
+:root[class] #main_results button.category_button,
+:root[class] #main_results .category_checkbox label {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px 12px !important;
+  margin: 0 !important;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sl-muted);
+  font: inherit;
+  text-transform: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+:root[class] #main_results button.category_button svg,
+:root[class] #main_results .category_checkbox label svg {
+  display: none;
+}
+
+#categories .category_name::first-letter {
+  text-transform: uppercase;
+}
+
+#categories [name="category_it"] .category_name,
+#categories label[for="checkbox_it"] .category_name {
+  text-transform: uppercase;
+}
+
+:root[class] #main_results button.category_button:hover,
+:root[class] #main_results .category_checkbox label:hover {
+  color: var(--sl-text);
+}
+
+:root[class] #main_results button.category_button.selected,
+:root[class] #main_results .category_checkbox input:checked + label {
+  color: var(--sl-strong);
+  font-weight: 700;
+  border: 0;
+  box-shadow: inset 0 -2px 0 var(--sl-accent);
+}
+
+:root[class] #main_results button.category_button:focus-visible {
+  outline-offset: -4px;
+}
+
+.search_categories .help {
+  display: none !important;
+}
+
+/* ---- About and Preferences links ---- */
+:root[class] #links_on_top {
+  position: absolute;
+  top: calc(16px + (var(--sl-box-h) - 24px) / 2);
+  inset-inline-end: var(--sl-pad);
+  left: auto;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9375rem;
+  line-height: 24px;
+  z-index: 40;
+}
+
+:root[class][dir="rtl"] #links_on_top {
+  right: auto;
+  left: var(--sl-pad);
+}
+
+:root[class] #links_on_top a,
+:root[class] #links_on_top a:visited,
+:root[class] #links_on_top a * {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--sl-muted);
+  text-decoration: none;
+}
+
+:root[class] #links_on_top a:hover,
+:root[class] #links_on_top a:hover * {
+  color: var(--sl-strong);
+}
+
+:root[class] #links_on_top svg {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* on the results page the links are words only */
+:root[class] #main_results #links_on_top svg {
+  display: none;
+}
+
+/* ---- home page ---- */
+:root[class] #main_index {
+  margin-top: 0;
+  padding-top: 20vh;
+  box-sizing: border-box;
+}
+
+:root[class] .index .title {
+  min-height: 0;
+  margin: 0 0 34px;
+  background: none;
+}
+
+:root[class] .index h1 {
+  visibility: visible;
+  margin: 0;
+  font-family: var(--sl-serif);
+  font-size: 5.5rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--sl-heading);
+  font-variation-settings: "opsz" 72;
+}
+
+:root[class] .index #search {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: content-box;
+}
+
+:root[class] .index .search_box {
+  height: 58px;
+  padding-inline-end: 7px;
+  border-radius: 16px;
+}
+
+:root[class] .index #q {
+  padding-inline-start: 22px !important;
+  font-size: 1.125rem;
+}
+
+:root[class] .index #send_search {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+}
+
+:root[class] #main_index #links_on_top {
+  top: 22px;
+}
+
+/* ---- search suggestions while typing ---- */
+:root[class] .autocomplete {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -1px;
+  right: -1px;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  border-radius: 14px;
+  text-align: start;
+}
+
+:root[class] .autocomplete.open {
+  margin: 0;
+  max-height: 26rem;
+  padding: 6px;
+  background: var(--sl-sheet);
+  border: 1px solid var(--sl-border);
+  border-radius: 14px;
+  box-shadow: var(--sl-shadow);
+  color: var(--sl-text);
+}
+
+:root[class] .autocomplete > ul > li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  font-size: 1.0625rem;
+  color: var(--sl-text);
+}
+
+:root[class] .autocomplete > ul > li::before {
+  content: "";
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  background-color: var(--sl-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:root[class] .autocomplete > ul > li.active,
+:root[class] .autocomplete > ul > li:hover {
+  background: var(--sl-raised);
+  color: var(--sl-strong);
+}
+
+:root[class] .autocomplete > ul > li.active::before,
+:root[class] .autocomplete > ul > li:hover::before {
+  background-color: var(--sl-accent);
+}
+
+/* ---- medium windows: hide the wordmark column's text size a little ---- */
+@media (max-width: 1099.98px) {
+  :root {
+    --sl-logo-w: 132px;
+    --sl-pad: 24px;
+  }
+
+  #search_logo span[hidden] {
+    font-size: 1.5rem;
+  }
+}
+
+/* ---- narrow windows and phones: stack the header ---- */
+@media (max-width: 759.98px) {
+  :root {
+    --sl-pad: 16px;
+    --sl-box-h: 48px;
+  }
+
+  :root[class] #main_results #search {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 44px auto auto;
+    row-gap: 8px;
+    padding: 10px var(--sl-pad) 0;
+  }
+
+  :root[class] #main_results #search_logo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  :root[class] #main_results #search_view,
+  :root[class] #main_results .search_filters {
+    grid-column: 1 / 3;
+    grid-row: 2 / 3;
+  }
+
+  :root[class] #main_results #categories {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 0 calc(-1 * var(--sl-pad));
+    padding: 0 8px;
+  }
+
+  :root[class] #links_on_top,
+  :root[class] #main_index #links_on_top {
+    top: 20px;
+    gap: 4px;
+  }
+
+  :root[class] #links_on_top span,
+  :root[class] #main_results #links_on_top .link_on_top_about {
+    display: none;
+  }
+
+  :root[class] #main_results #links_on_top svg {
+    display: block;
+  }
+
+  :root[class] #links_on_top a {
+    width: 44px;
+    height: 44px;
+    margin-top: -10px;
+    justify-content: center;
+  }
+
+  :root[class] #links_on_top svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* SearXNG turns the focused search box into a full-screen sheet on phones; keep it in place */
+  :root[class] #main_results #search_view:focus-within {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    background: none;
+  }
+
+  :root[class] #search_view:focus-within .search_box {
+    width: 100%;
+    border: 1px solid var(--sl-border-strong);
+    border-radius: 13px;
+  }
+
+  :root[class] #search_view:focus-within .search_box * {
+    border-radius: 9px;
+  }
+
+  :root[class] #search_view:focus-within .search_box #q {
+    border-radius: 13px 0 0 13px;
+  }
+
+  :root[class] #main_results #q:placeholder-shown ~ #send_search {
+    margin-inline-end: 0;
+  }
+
+  :root[class] #main_index {
+    padding-top: 14vh;
+  }
+
+  :root[class] .index h1 {
+    font-size: 3.5rem;
+  }
+
+  :root[class] .index #search {
+    padding: 0 16px;
+  }
+}

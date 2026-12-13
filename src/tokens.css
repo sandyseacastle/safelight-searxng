@@ -1,0 +1,258 @@
+/* Colour, type and layout tokens.
+   Day (light) is the default; Night (dark) follows SearXNG's own switch:
+   html.theme-dark, html.theme-black, or html.theme-auto with a dark system setting. */
+:root {
+  --sl-sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --sl-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sl-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* day */
+  --sl-ground: #fafaf9;
+  --sl-sheet: #ffffff;
+  --sl-raised: #f0efec;
+  --sl-rail: #f3f2ef;
+  --sl-rule: #e4e2de;
+  --sl-border: #d6d3ce;
+  --sl-border-strong: #b9b5ae;
+  --sl-text: #22201c;
+  --sl-strong: #14120f;
+  --sl-heading: #22201c;
+  --sl-muted: #5f5a52;
+  --sl-url: #3f3a34;
+  --sl-link: #1f4fa0;
+  --sl-link-hover: #163c7c;
+  --sl-visited: #6b3f8e;
+  --sl-accent: #22201c;
+  --sl-on-accent: #ffffff;
+  --sl-pill: #e7e4de;
+  --sl-pill-icon: #22201c;
+  --sl-bar-on: #3f3a34;
+  --sl-bar-off: #dddad5;
+  --sl-tip-bg: #22201c;
+  --sl-tip-fg: #ffffff;
+  --sl-tip-muted: #c9c2b5;
+  --sl-tip-bar: #ffffff;
+  --sl-error: #b4382a;
+  --sl-warning: #8a5a00;
+  --sl-focus: #1f4fa0;
+  --sl-scrim: rgb(250 250 249 / 92%);
+  --sl-shadow: 0 14px 36px rgb(20 18 15 / 14%);
+  --sl-code-keyword: #8a5a00;
+  --sl-code-string: #3f6b2a;
+  --sl-code-number: #9a4a1f;
+  --sl-code-comment: #77726a;
+
+  /* layout */
+  --sl-pad: 32px;
+  --sl-logo-w: 160px;
+  --sl-gap: 24px;
+  --sl-col: 600px;
+  --sl-side: 280px;
+  --sl-offset: calc(var(--sl-pad) + var(--sl-logo-w) + var(--sl-gap));
+  --sl-box-h: 46px;
+
+  color-scheme: light;
+}
+
+:root.theme-dark,
+:root.theme-black {
+  --sl-ground: #161513;
+  --sl-sheet: #1f1e1b;
+  --sl-raised: #292724;
+  --sl-rail: #1b1a18;
+  --sl-rule: #2a2825;
+  --sl-border: #34312d;
+  --sl-border-strong: #5a554d;
+  --sl-text: #d8d2c6;
+  --sl-strong: #f1ece2;
+  --sl-heading: #e6e0d4;
+  --sl-muted: #a29b8f;
+  --sl-url: #c9c2b5;
+  --sl-link: #e8c27f;
+  --sl-link-hover: #f3d9a6;
+  --sl-visited: #c6a9ba;
+  --sl-accent: #e8c27f;
+  --sl-on-accent: #1a1814;
+  --sl-pill: #3b3326;
+  --sl-pill-icon: #e8c27f;
+  --sl-bar-on: #e8c27f;
+  --sl-bar-off: #3a3631;
+  --sl-tip-bg: #34312d;
+  --sl-tip-fg: #f1ece2;
+  --sl-tip-muted: #b3ac9f;
+  --sl-tip-bar: #e8c27f;
+  --sl-error: #e58a7a;
+  --sl-warning: #e0b36a;
+  --sl-focus: #e8c27f;
+  --sl-scrim: rgb(22 21 19 / 92%);
+  --sl-shadow: 0 14px 36px rgb(0 0 0 / 50%);
+  --sl-code-keyword: #e8c27f;
+  --sl-code-string: #b9c79a;
+  --sl-code-number: #e0a07a;
+  --sl-code-comment: #8a8378;
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root.theme-auto {
+    --sl-ground: #161513;
+    --sl-sheet: #1f1e1b;
+    --sl-raised: #292724;
+    --sl-rail: #1b1a18;
+    --sl-rule: #2a2825;
+    --sl-border: #34312d;
+    --sl-border-strong: #5a554d;
+    --sl-text: #d8d2c6;
+    --sl-strong: #f1ece2;
+    --sl-heading: #e6e0d4;
+    --sl-muted: #a29b8f;
+    --sl-url: #c9c2b5;
+    --sl-link: #e8c27f;
+    --sl-link-hover: #f3d9a6;
+    --sl-visited: #c6a9ba;
+    --sl-accent: #e8c27f;
+    --sl-on-accent: #1a1814;
+    --sl-pill: #3b3326;
+    --sl-pill-icon: #e8c27f;
+    --sl-bar-on: #e8c27f;
+    --sl-bar-off: #3a3631;
+    --sl-tip-bg: #34312d;
+    --sl-tip-fg: #f1ece2;
+    --sl-tip-muted: #b3ac9f;
+  --sl-tip-bar: #e8c27f;
+    --sl-error: #e58a7a;
+    --sl-warning: #e0b36a;
+    --sl-focus: #e8c27f;
+    --sl-scrim: rgb(22 21 19 / 92%);
+    --sl-shadow: 0 14px 36px rgb(0 0 0 / 50%);
+    --sl-code-keyword: #e8c27f;
+    --sl-code-string: #b9c79a;
+    --sl-code-number: #e0a07a;
+    --sl-code-comment: #8a8378;
+
+    color-scheme: dark;
+  }
+}
+
+/* "Black" keeps the night colours on a true-black ground for OLED screens */
+:root.theme-black {
+  --sl-ground: #000000;
+  --sl-sheet: #121110;
+  --sl-raised: #1e1c1a;
+  --sl-rail: #0a0a09;
+  --sl-rule: #1e1c1a;
+  --sl-border: #2c2926;
+  --sl-scrim: rgb(0 0 0 / 92%);
+}
+
+/* Point SearXNG's own colour variables at the tokens, so anything this theme
+   does not restyle still matches. [class] lifts these above SearXNG's
+   :root.theme-dark rules. */
+:root[class] {
+  --color-base-font: var(--sl-text);
+  --color-base-font-rgb: 216, 210, 198;
+  --color-base-background: var(--sl-ground);
+  --color-base-background-mobile: var(--sl-ground);
+  --color-url-font: var(--sl-link);
+  --color-url-visited-font: var(--sl-visited);
+  --color-header-background: var(--sl-ground);
+  --color-header-border: var(--sl-rule);
+  --color-footer-background: var(--sl-ground);
+  --color-footer-border: var(--sl-rule);
+  --color-sidebar-border: var(--sl-rule);
+  --color-sidebar-font: var(--sl-text);
+  --color-sidebar-background: var(--sl-sheet);
+  --color-backtotop-font: var(--sl-text);
+  --color-backtotop-border: var(--sl-border);
+  --color-backtotop-background: var(--sl-sheet);
+  --color-btn-background: var(--sl-accent);
+  --color-btn-font: var(--sl-on-accent);
+  --color-show-btn-background: var(--sl-raised);
+  --color-show-btn-font: var(--sl-text);
+  --color-search-border: var(--sl-border);
+  --color-search-shadow: none;
+  --color-search-background: var(--sl-sheet);
+  --color-search-font: var(--sl-strong);
+  --color-search-background-hover: var(--sl-accent);
+  --color-error: var(--sl-error);
+  --color-error-background: var(--sl-sheet);
+  --color-warning: var(--sl-warning);
+  --color-warning-background: var(--sl-sheet);
+  --color-success: var(--sl-text);
+  --color-success-background: var(--sl-sheet);
+  --color-categories-item-selected-font: var(--sl-strong);
+  --color-categories-item-border-selected: var(--sl-accent);
+  --color-autocomplete-font: var(--sl-text);
+  --color-autocomplete-border: var(--sl-border);
+  --color-autocomplete-shadow: var(--sl-shadow);
+  --color-autocomplete-background: var(--sl-sheet);
+  --color-autocomplete-background-hover: var(--sl-raised);
+  --color-answer-font: var(--sl-text);
+  --color-answer-background: var(--sl-sheet);
+  --color-result-keyvalue-col-table: var(--sl-sheet);
+  --color-result-keyvalue-odd: var(--sl-sheet);
+  --color-result-keyvalue-even: var(--sl-ground);
+  --color-result-background: var(--sl-ground);
+  --color-result-border: var(--sl-rule);
+  --color-result-url-font: var(--sl-url);
+  --color-result-vim-selected: var(--sl-sheet);
+  --color-result-vim-arrow: var(--sl-accent);
+  --color-result-description-highlight-font: var(--sl-strong);
+  --color-result-link-font: var(--sl-link);
+  --color-result-link-font-highlight: var(--sl-link);
+  --color-result-link-visited-font: var(--sl-visited);
+  --color-result-publishdate-font: var(--sl-muted);
+  --color-result-engines-font: var(--sl-muted);
+  --color-result-search-url-border: var(--sl-border);
+  --color-result-search-url-font: var(--sl-text);
+  --color-result-detail-font: var(--sl-text);
+  --color-result-detail-label-font: var(--sl-muted);
+  --color-result-detail-background: var(--sl-sheet);
+  --color-result-detail-hr: var(--sl-rule);
+  --color-result-detail-link: var(--sl-link);
+  --color-result-detail-loader-border: var(--sl-border);
+  --color-result-detail-loader-borderleft: transparent;
+  --color-result-image-span-font: var(--sl-text);
+  --color-result-image-span-font-selected: var(--sl-on-accent);
+  --color-result-image-background: var(--sl-sheet);
+  --color-settings-tr-hover: var(--sl-raised);
+  --color-settings-engine-description-font: var(--sl-muted);
+  --color-settings-table-group-background: var(--sl-sheet);
+  --color-toolkit-badge-font: var(--sl-text);
+  --color-toolkit-badge-background: var(--sl-raised);
+  --color-toolkit-kbd-font: var(--sl-strong);
+  --color-toolkit-kbd-background: var(--sl-raised);
+  --color-toolkit-dialog-border: var(--sl-border);
+  --color-toolkit-dialog-background: var(--sl-sheet);
+  --color-toolkit-tabs-label-border: transparent;
+  --color-toolkit-tabs-section-border: var(--sl-rule);
+  --color-toolkit-select-background: var(--sl-sheet);
+  --color-toolkit-select-border: var(--sl-border);
+  --color-toolkit-select-background-hover: var(--sl-raised);
+  --color-toolkit-input-text-font: var(--sl-text);
+  --color-toolkit-checkbox-onoff-off-background: var(--sl-border);
+  --color-toolkit-checkbox-onoff-on-background: var(--sl-accent);
+  --color-toolkit-checkbox-onoff-on-mark-background: var(--sl-on-accent);
+  --color-toolkit-checkbox-onoff-on-mark-color: var(--sl-on-accent);
+  --color-toolkit-checkbox-onoff-off-mark-background: var(--sl-muted);
+  --color-toolkit-checkbox-onoff-off-mark-color: var(--sl-muted);
+  --color-toolkit-checkbox-label-background: var(--sl-raised);
+  --color-toolkit-checkbox-label-border: var(--sl-border);
+  --color-toolkit-checkbox-input-border: var(--sl-accent);
+  --color-toolkit-engine-tooltip-border: var(--sl-border);
+  --color-toolkit-engine-tooltip-background: var(--sl-sheet);
+  --color-toolkit-loader-border: var(--sl-border);
+  --color-toolkit-loader-borderleft: transparent;
+  --color-doc-code: var(--sl-strong);
+  --color-doc-code-background: var(--sl-raised);
+  --color-bar-chart-primary: var(--sl-accent);
+  --color-bar-chart-secondary: var(--sl-muted);
+  --color-image-resolution-background: var(--sl-scrim);
+  --color-image-resolution-font: var(--sl-strong);
+  --color-loading-indicator: var(--sl-border);
+  --color-loading-indicator-gap: var(--sl-ground);
+  --color-line-number: var(--sl-code-comment);
+  --color-favicon-background-color: var(--sl-raised);
+  --color-favicon-border-color: var(--sl-border);
+}
