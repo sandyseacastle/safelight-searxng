@@ -8,8 +8,9 @@
 What it does, all inside ./build/ and the SearXNG checkout you point it at:
 
 1. copies dev/engine/safelight_fixtures.py into searx/engines/
-2. copies searx/static to build/static-<variant>/ and, unless --stock, runs
-   install/apply.sh on that copy (the same script users run)
+2. copies searx/static to build/static-<variant>/ and, unless --stock, builds the
+   theme (skipped with --no-build) and runs install/apply.sh on that copy (the
+   same script users run)
 3. writes build/settings-<variant>.yml with one sample engine per real engine name
 4. serves dev/media on 127.0.0.1:8901 and starts SearXNG on 127.0.0.1:<port>
 
@@ -96,6 +97,8 @@ def main():
     group.add_argument("--sidebar", action="store_true", help="add the left-bar layout")
     ap.add_argument("--port", type=int, default=8888)
     ap.add_argument("--style", default="dark", choices=["auto", "light", "dark", "black"], help="default theme style")
+    ap.add_argument("--no-build", action="store_true",
+                    help="use dist/ as it is; dev/up.sh builds it once, since builds running side by side clash")
     args = ap.parse_args()
 
     sxng = args.searxng.resolve()
@@ -118,7 +121,8 @@ def main():
     shutil.rmtree(static, ignore_errors=True)
     shutil.copytree(sxng / "searx" / "static", static)
     if not args.stock:
-        subprocess.run([sys.executable, str(ROOT / "scripts" / "build.py")], check=True)
+        if not args.no_build:
+            subprocess.run([sys.executable, str(ROOT / "scripts" / "build.py")], check=True)
         cmd = ["sh", str(ROOT / "install" / "apply.sh"), str(static)] + (["--sidebar"] if args.sidebar else [])
         subprocess.run(cmd, check=True)
 
