@@ -436,6 +436,12 @@
   color: var(--sl-text);
 }
 
+/* SearXNG opens the list whenever the search box gets focus, even before there is
+   anything to suggest; keep it closed until it has items */
+:root[class] .autocomplete:not(:has(> ul > li)) {
+  display: none;
+}
+
 :root[class] .autocomplete > ul > li {
   display: flex;
   align-items: center;

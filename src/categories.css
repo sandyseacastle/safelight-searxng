@@ -110,6 +110,7 @@
 
 /* the picture whose details are open */
 :root[class] article.result-images[data-vim-selected] {
+  margin-bottom: 0;
   background: none;
   box-shadow: none;
 }
@@ -227,10 +228,11 @@
 :root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail .result-images-labels h4 {
   height: auto;
   margin: 0 0 6px;
-  font-family: var(--sl-serif);
-  font-size: 1.3125rem;
+  font-family: var(--sl-sans);
+  font-size: 1.1875rem;
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.3;
+  letter-spacing: 0;
   color: var(--sl-heading);
   white-space: normal;
   overflow: visible;

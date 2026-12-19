@@ -1,7 +1,10 @@
 /* Preferences: tabs, one row per setting, the engines table, save and reset */
 
+/* SearXNG centres the page with auto margins in a flex column, which sizes it to its
+   content: a wide table or a long address then pushed it past the window. A set width
+   keeps it to the window (less the padding on each side), up to max-width. */
 :root[class] #main_preferences.page_with_header {
-  width: auto;
+  width: calc(100% - 2 * var(--sl-pad));
   max-width: 820px;
   margin: 0 auto;
   padding: 18px var(--sl-pad) 56px;
@@ -391,18 +394,97 @@
   background: var(--sl-border-strong);
 }
 
-:root[class] #main_preferences .engine-tooltip {
+/* Engine details on hover. SearXNG places these from the middle of an 85em-wide page
+   (and from 10em on tablets, with !important), which inside a cell lands far to the
+   left and off the table. Here each one opens just below its own cell. */
+:root[class] #main_preferences table.table_engines .engine-tooltip {
+  top: calc(100% - 4px);
+  bottom: auto;
+  left: auto !important;
+  right: auto !important;
+  inset-inline-start: 4px !important;
+  width: max-content;
+  max-width: min(24rem, calc(100vw - 2 * var(--sl-pad) - 24px));
+  margin: 0;
   padding: 12px 14px;
   background: var(--sl-sheet);
   border: 1px solid var(--sl-border);
   border-radius: 10px;
   box-shadow: var(--sl-shadow);
   color: var(--sl-text);
+  font-size: 0.875rem;
   font-weight: 400;
+  line-height: 1.5;
+  text-align: start;
+  white-space: normal;
 }
 
+/* with room beside it, the engine's details open next to its name rather than over the
+   rows below, so moving down the list closes one and opens the next */
+@media (min-width: 760px) {
+  :root[class] #main_preferences table.table_engines th.name > .engine-tooltip {
+    top: 2px;
+    inset-inline-start: calc(100% - 10px) !important;
+  }
+}
+
+/* response time and reliability are the last columns: open those towards the start */
+:root[class] #main_preferences td:has(> .engine-tooltip) {
+  position: relative;
+}
+
+:root[class] #main_preferences table.table_engines td > .engine-tooltip {
+  inset-inline-start: auto !important;
+  inset-inline-end: 4px !important;
+}
+
+:root[class] #main_preferences table.table_engines .engine-tooltip p {
+  margin: 0 0 6px;
+}
+
+:root[class] #main_preferences table.table_engines .engine-tooltip p:last-child {
+  margin-bottom: 0;
+}
+
+:root[class] #main_preferences table.table_engines .engine-tooltip .engine-description {
+  margin: 0 0 8px;
+  color: var(--sl-text);
+}
+
+:root[class] #main_preferences .engine-tooltip a {
+  overflow-wrap: anywhere;
+}
+
+/* "!bang for this engine", then its bangs on the line below */
+:root[class] #main_preferences .engine-tooltip .right {
+  display: block;
+  float: none;
+  margin: 10px 0 4px;
+  color: var(--sl-muted);
+  font-size: 0.8125rem;
+}
+
+:root[class] #main_preferences table.table_engines .engine-tooltip .bang {
+  display: inline-block;
+  margin: 0 4px 4px 0;
+}
+
+/* The table scrolls sideways, and a scrolling box clips in both directions, so tooltips
+   on the last rows were cut off at the table's bottom edge. The padding gives them room
+   inside the box; the negative margin takes that space back from the page. It is only
+   added while a row is hovered, so the page never ends in a strip of empty space. */
 :root[class] #main_preferences .scrollx {
   overflow-x: auto;
+}
+
+:root[class] #main_preferences .scrollx:has(tr:hover) {
+  padding-bottom: 480px;
+  margin-bottom: -480px;
+  pointer-events: none;
+}
+
+:root[class] #main_preferences .scrollx > * {
+  pointer-events: auto;
 }
 
 /* cookies tab */
@@ -413,6 +495,62 @@
 
 :root[class] #main_preferences table.cookies > tbody > tr:nth-child(even) > td {
   background: none;
+}
+
+/* cookies tab: the preferences URLs and hash read as one-line fields, like the hash input
+   below them; clicking one selects all of it (SearXNG sets user-select: all) */
+:root[class] #main_preferences h4 {
+  margin: 24px 0 8px;
+  font-family: var(--sl-sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--sl-heading);
+}
+
+:root[class] #main_preferences .selectable_url pre {
+  height: 38px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--sl-border);
+  border-radius: 8px;
+  background: var(--sl-sheet);
+  color: var(--sl-url);
+  font-size: 0.8125rem;
+  line-height: 36px;
+  white-space: nowrap;
+  word-break: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: text;
+}
+
+:root[class] #main_preferences .selectable_url + p.small_font {
+  margin-top: 6px;
+}
+
+:root[class] #main_preferences #copy-hash-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:root[class] #main_preferences #copy-hash-container .selectable_url {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+:root[class] #main_preferences #copy-hash {
+  flex-shrink: 0;
+  height: 38px;
+  margin: 0;
+  padding: 0 18px;
+}
+
+:root[class] #main_preferences #pref-hash-input {
+  width: 100%;
 }
 
 /* ---- save, reset, back ---- */

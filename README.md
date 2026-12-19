@@ -8,7 +8,7 @@ Safelight is a stylesheet laid over SearXNG's own *simple* theme. It does not to
 
 ## What's different
 
-**A dark style that's easy on the eyes.** The dark style uses warm graphite instead of blue-black, with amber links and no pure white text. Brightness matters more than colour temperature at night, so the contrast is kept comfortable rather than maximal. Body text sits at 12:1, secondary text at 6.6:1. The light style uses an off-white page with classic blue links (15.6:1 and 7.5:1).
+**A dark style that's easy on the eyes.** The dark style uses warm graphite instead of blue-black, with amber links and no pure white text. Brightness matters more than colour temperature at night, so the contrast is kept comfortable rather than maximal. Body text sits at 12:1, secondary text at 6.6:1. The light style uses a warm off-white page with classic blue links (15.5:1 and 7.5:1).
 
 <details>
 <summary>The light style, and the home page</summary>
@@ -19,7 +19,7 @@ Safelight is a stylesheet laid over SearXNG's own *simple* theme. It does not to
 
 </details>
 
-**Type chosen for reading.** Results are set in [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), a typeface designed for low-vision readers, with titles in [Newsreader](https://github.com/productiontype/Newsreader). Both fonts ship with the theme (145 KB together), so no page ever calls a font service.
+**Type chosen for reading.** Results, titles included, are set in [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), a typeface designed for low-vision readers, so they are quick to take in at a glance. [Newsreader](https://github.com/productiontype/Newsreader) is kept for the wordmark and page headings. Both fonts ship with the theme (145 KB together), so no page ever calls a font service.
 
 **Quiet engine details.** Four small bars at the end of each address line show how many engines returned the result. The archive icon next to them opens the cached copy. Hover over the bars, or tab to the icon, to see the engine names.
 

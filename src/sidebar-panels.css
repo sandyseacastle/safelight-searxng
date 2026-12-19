@@ -290,6 +290,16 @@
   color: var(--sl-muted);
 }
 
+/* SearXNG gives the wrapper its own border and a fixed one-line height, which cut off
+   the box drawn on the text inside it; the text's box is the only one */
+:root[class] div.selectable_url {
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+}
+
 :root[class] #search_url pre,
 :root[class] .selectable_url pre {
   margin: 8px 0 0;
