@@ -196,9 +196,11 @@
     top: var(--sl-header-h);
   }
 
-  /* pages with a header (preferences, about, stats): the title starts at the top */
-  :root[class] .page_with_header {
-    padding-top: 28px;
+  /* pages with a header (preferences, about, stats): the wordmark is in the bar, so the
+     title leads the page, with room above it */
+  :root[class] .page_with_header:not(#main_preferences),
+  :root[class] #main_preferences.page_with_header {
+    padding-top: 56px;
   }
 
   :root[class] .page_with_header > h1 {
@@ -209,8 +211,18 @@
     margin-top: 6px;
   }
 
-  /* centre alignment, counted inside the space next to the bar */
-  :root[class].center-alignment-yes {
+  /* Results sit in the middle of the space beside the bar, whatever the Center alignment
+     preference says: the bar already marks the left edge, and results pushed against it
+     left most of a wide window empty. Below 1100px the side panel goes under the results,
+     so only the results column is counted. Only results pages: the preferences and other
+     pages centre themselves. */
+  :root[class]:has(#main_results) {
+    --sl-pad: max(40px, calc((100vw - var(--sl-rail-w) - var(--sl-col)) / 2));
+  }
+}
+
+@media (min-width: 1100px) {
+  :root[class]:has(#main_results) {
     --sl-pad: max(40px, calc((100vw - var(--sl-rail-w) - var(--sl-col) - var(--sl-side) - 72px) / 2));
   }
 }
@@ -342,6 +354,11 @@
     letter-spacing: -0.02em;
   }
 
+  /* room for every column of the engines table, headings on one line */
+  :root[class] #main_preferences.page_with_header {
+    max-width: 1160px;
+  }
+
   :root[class] #main_results #categories {
     top: 76px;
     left: 14px;
@@ -413,11 +430,6 @@
   :root[class] #main_results button.category_button.selected svg,
   :root[class] #main_results .category_checkbox input:checked + label svg {
     background: none;
-  }
-
-  /* the results sit in the middle of the space beside the bar */
-  :root[class] {
-    --sl-pad: max(40px, calc((100vw - var(--sl-rail-w) - var(--sl-col) - var(--sl-side) - 72px) / 2));
   }
 }
 

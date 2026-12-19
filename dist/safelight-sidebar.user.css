@@ -161,8 +161,8 @@ html:has(> head > meta[name="generator"][content^="searxng"])[class] body:not(.i
 html:has(> head > meta[name="generator"][content^="searxng"])[class] #results.image-detail-open article.result-images[data-vim-selected] .detail {
     top: var(--sl-header-h);
   }
-html:has(> head > meta[name="generator"][content^="searxng"])[class] .page_with_header {
-    padding-top: 28px;
+html:has(> head > meta[name="generator"][content^="searxng"])[class] .page_with_header:not(#main_preferences), html:has(> head > meta[name="generator"][content^="searxng"])[class] #main_preferences.page_with_header {
+    padding-top: 56px;
   }
 html:has(> head > meta[name="generator"][content^="searxng"])[class] .page_with_header > h1 {
     margin-top: 0;
@@ -170,7 +170,12 @@ html:has(> head > meta[name="generator"][content^="searxng"])[class] .page_with_
 html:has(> head > meta[name="generator"][content^="searxng"])[class] #main_info ul.tabs {
     margin-top: 6px;
   }
-html:has(> head > meta[name="generator"][content^="searxng"])[class].center-alignment-yes {
+html:has(> head > meta[name="generator"][content^="searxng"])[class]:has(#main_results) {
+    --sl-pad: max(40px, calc((100vw - var(--sl-rail-w) - var(--sl-col)) / 2));
+  }
+}
+@media (min-width: 1100px) {
+html:has(> head > meta[name="generator"][content^="searxng"])[class]:has(#main_results) {
     --sl-pad: max(40px, calc((100vw - var(--sl-rail-w) - var(--sl-col) - var(--sl-side) - 72px) / 2));
   }
 }
@@ -265,6 +270,9 @@ html:has(> head > meta[name="generator"][content^="searxng"])[class] #main_resul
     font-size: 1.625rem;
     letter-spacing: -0.02em;
   }
+html:has(> head > meta[name="generator"][content^="searxng"])[class] #main_preferences.page_with_header {
+    max-width: 1160px;
+  }
 html:has(> head > meta[name="generator"][content^="searxng"])[class] #main_results #categories {
     top: 76px;
     left: 14px;
@@ -314,9 +322,6 @@ html:has(> head > meta[name="generator"][content^="searxng"])[class] #main_resul
   }
 html:has(> head > meta[name="generator"][content^="searxng"])[class] #main_results button.category_button.selected svg, html:has(> head > meta[name="generator"][content^="searxng"])[class] #main_results .category_checkbox input:checked + label svg {
     background: none;
-  }
-html:has(> head > meta[name="generator"][content^="searxng"])[class] {
-    --sl-pad: max(40px, calc((100vw - var(--sl-rail-w) - var(--sl-col) - var(--sl-side) - 72px) / 2));
   }
 }
 @media (min-width: 1600px) and (max-height: 779.98px) {

@@ -593,6 +593,18 @@
   margin: 2px 0 6px;
 }
 
+/* a paper by a large collaboration can list hundreds of authors (or a long journal, tag
+   or ISSN list): each line stops after two rows. The template gives the rows no classes,
+   so all of them are held to two; none of the usual ones come close. */
+:root[class] .result-paper .attributes > div {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  min-width: 0;
+  overflow: hidden;
+}
+
 :root[class] .result-paper .comments {
   font-size: 0.875rem;
   color: var(--sl-muted);
