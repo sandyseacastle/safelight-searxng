@@ -10,6 +10,12 @@
 - The empty suggestions box no longer shows under the search box before there are suggestions
 - The preferences URLs and hash on the Cookies tab show as single fields, and their headings match the other settings
 - The preferences page no longer grows wider than the window on the Engines and Cookies tabs
+- Science results show at most two lines of authors (and of any other detail), so papers by large collaborations stay readable
+- In the left-bar layout, results are centred in the space beside the bar at every width, not only from 1600 px
+- The engines table fits its columns: the response-time bar loses SearXNG's 4rem of left padding (which also put the bars off their scale), headings wrap when space is short, and in the left-bar layout the preferences page is wider on large windows
+- On windows 1100 px and wider the engines table no longer scrolls, so error and timing details on the last rows and columns are not cut off
+- Every row of the engines table now highlights on hover, not only every other one
+- In the left-bar layout, the preferences, about and stats titles have more room above them
 
 ## 1.0.0 (2026-12-13)
 
