@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Result titles use Atkinson Hyperlegible Next instead of Newsreader, so they read more easily at a glance
-- Slightly warmer colours in every style, with the same contrast
+- The dark styles' accent (links, buttons, engine bars) moves from yellow amber to a warmer, slightly redder copper (`#f4a672`, 9.2:1 on the page)
 - The highlight on a selected result no longer covers the top of the next result, and keeps its rounded corners on videos, news, map, music, social media and files
 - Engine details on the preferences page open beside the engine's name (below it in narrow windows) and are no longer cut off
 - The footer is no longer cut off at the bottom of long pages
