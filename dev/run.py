@@ -32,6 +32,14 @@ BUILD = ROOT / "build"
 MEDIA_PORT = 8901
 
 
+def write_atomic(path: Path, text: str) -> None:
+    """Write a file in one step. dev/up.sh starts several instances at once, and a plain
+    write empties the file first, so another instance could read or import it empty."""
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(text)
+    os.replace(tmp, path)
+
+
 def wait_for(url: str, seconds: float = 60) -> bool:
     end = time.time() + seconds
     while time.time() < end:
@@ -109,12 +117,12 @@ def main():
     BUILD.mkdir(exist_ok=True)
 
     # 1. the sample engine
-    shutil.copy(DEV / "engine" / "safelight_fixtures.py", sxng / "searx" / "engines" / "safelight_fixtures.py")
+    write_atomic(sxng / "searx" / "engines" / "safelight_fixtures.py", (DEV / "engine" / "safelight_fixtures.py").read_text())
     # the settings writer only needs the engine list; give it an importable copy without SearXNG imports
     spec = (DEV / "engine" / "safelight_fixtures.py").read_text()
     start = spec.index("# engine name -> (category, shortcut, fail_with)")
     end = spec.index("\n\n\n", start)
-    (DEV / "engine" / "safelight_fixtures_spec.py").write_text(spec[start:end] + "\n")
+    write_atomic(DEV / "engine" / "safelight_fixtures_spec.py", spec[start:end] + "\n")
 
     # 2. static files, with the theme applied by the real install script
     static = BUILD / f"static-{variant}"
