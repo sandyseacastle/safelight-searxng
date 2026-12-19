@@ -8,8 +8,9 @@
 What it does, all inside ./build/ and the SearXNG checkout you point it at:
 
 1. copies dev/engine/safelight_fixtures.py into searx/engines/
-2. copies searx/static to build/static-<variant>/ and, unless --stock, runs
-   install/apply.sh on that copy (the same script users run)
+2. copies searx/static to build/static-<variant>/ and, unless --stock, builds the
+   theme (skipped with --no-build) and runs install/apply.sh on that copy (the
+   same script users run)
 3. writes build/settings-<variant>.yml with one sample engine per real engine name
 4. serves dev/media on 127.0.0.1:8901 and starts SearXNG on 127.0.0.1:<port>
 
@@ -29,6 +30,14 @@ ROOT = Path(__file__).resolve().parents[1]
 DEV = ROOT / "dev"
 BUILD = ROOT / "build"
 MEDIA_PORT = 8901
+
+
+def write_atomic(path: Path, text: str) -> None:
+    """Write a file in one step. dev/up.sh starts several instances at once, and a plain
+    write empties the file first, so another instance could read or import it empty."""
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(text)
+    os.replace(tmp, path)
 
 
 def wait_for(url: str, seconds: float = 60) -> bool:
@@ -96,6 +105,8 @@ def main():
     group.add_argument("--sidebar", action="store_true", help="add the left-bar layout")
     ap.add_argument("--port", type=int, default=8888)
     ap.add_argument("--style", default="dark", choices=["auto", "light", "dark", "black"], help="default theme style")
+    ap.add_argument("--no-build", action="store_true",
+                    help="use dist/ as it is; dev/up.sh builds it once, since builds running side by side clash")
     args = ap.parse_args()
 
     sxng = args.searxng.resolve()
@@ -106,19 +117,20 @@ def main():
     BUILD.mkdir(exist_ok=True)
 
     # 1. the sample engine
-    shutil.copy(DEV / "engine" / "safelight_fixtures.py", sxng / "searx" / "engines" / "safelight_fixtures.py")
+    write_atomic(sxng / "searx" / "engines" / "safelight_fixtures.py", (DEV / "engine" / "safelight_fixtures.py").read_text())
     # the settings writer only needs the engine list; give it an importable copy without SearXNG imports
     spec = (DEV / "engine" / "safelight_fixtures.py").read_text()
     start = spec.index("# engine name -> (category, shortcut, fail_with)")
     end = spec.index("\n\n\n", start)
-    (DEV / "engine" / "safelight_fixtures_spec.py").write_text(spec[start:end] + "\n")
+    write_atomic(DEV / "engine" / "safelight_fixtures_spec.py", spec[start:end] + "\n")
 
     # 2. static files, with the theme applied by the real install script
     static = BUILD / f"static-{variant}"
     shutil.rmtree(static, ignore_errors=True)
     shutil.copytree(sxng / "searx" / "static", static)
     if not args.stock:
-        subprocess.run([sys.executable, str(ROOT / "scripts" / "build.py")], check=True)
+        if not args.no_build:
+            subprocess.run([sys.executable, str(ROOT / "scripts" / "build.py")], check=True)
         cmd = ["sh", str(ROOT / "install" / "apply.sh"), str(static)] + (["--sidebar"] if args.sidebar else [])
         subprocess.run(cmd, check=True)
 

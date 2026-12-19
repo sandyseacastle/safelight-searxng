@@ -31,40 +31,40 @@
   --sl-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 
   /* day */
-  --sl-ground: #fafaf9;
-  --sl-sheet: #ffffff;
-  --sl-raised: #f0efec;
-  --sl-rail: #f3f2ef;
-  --sl-rule: #e4e2de;
-  --sl-border: #d6d3ce;
-  --sl-border-strong: #b9b5ae;
-  --sl-text: #22201c;
-  --sl-strong: #14120f;
-  --sl-heading: #22201c;
-  --sl-muted: #5f5a52;
-  --sl-url: #3f3a34;
+  --sl-ground: #fcf9f6;
+  --sl-sheet: #fffefb;
+  --sl-raised: #f3eee9;
+  --sl-rail: #f6f1ec;
+  --sl-rule: #e7e1db;
+  --sl-border: #d9d2cb;
+  --sl-border-strong: #bcb4ab;
+  --sl-text: #261f18;
+  --sl-strong: #17110b;
+  --sl-heading: #261f18;
+  --sl-muted: #64584c;
+  --sl-url: #43392f;
   --sl-link: #1f4fa0;
   --sl-link-hover: #163c7c;
   --sl-visited: #6b3f8e;
-  --sl-accent: #22201c;
-  --sl-on-accent: #ffffff;
-  --sl-pill: #e7e4de;
-  --sl-pill-icon: #22201c;
-  --sl-bar-on: #3f3a34;
-  --sl-bar-off: #dddad5;
-  --sl-tip-bg: #22201c;
-  --sl-tip-fg: #ffffff;
-  --sl-tip-muted: #c9c2b5;
-  --sl-tip-bar: #ffffff;
+  --sl-accent: #261f18;
+  --sl-on-accent: #fffefb;
+  --sl-pill: #eae3db;
+  --sl-pill-icon: #261f18;
+  --sl-bar-on: #43392f;
+  --sl-bar-off: #e0d9d2;
+  --sl-tip-bg: #261f18;
+  --sl-tip-fg: #fffefb;
+  --sl-tip-muted: #cec1b1;
+  --sl-tip-bar: #fffefb;
   --sl-error: #b4382a;
   --sl-warning: #8a5a00;
   --sl-focus: #1f4fa0;
-  --sl-scrim: rgb(250 250 249 / 92%);
-  --sl-shadow: 0 14px 36px rgb(20 18 15 / 14%);
+  --sl-scrim: rgb(252 249 246 / 92%);
+  --sl-shadow: 0 14px 36px rgb(23 17 11 / 14%);
   --sl-code-keyword: #8a5a00;
   --sl-code-string: #3f6b2a;
   --sl-code-number: #9a4a1f;
-  --sl-code-comment: #77726a;
+  --sl-code-comment: #7c7064;
 
   /* layout */
   --sl-pad: 32px;
@@ -74,86 +74,87 @@
   --sl-side: 280px;
   --sl-offset: calc(var(--sl-pad) + var(--sl-logo-w) + var(--sl-gap));
   --sl-box-h: 46px;
+  --sl-result-gap: 22px;
 
   color-scheme: light;
 }
 
 :root.theme-dark,
 :root.theme-black {
-  --sl-ground: #161513;
-  --sl-sheet: #1f1e1b;
-  --sl-raised: #292724;
-  --sl-rail: #1b1a18;
-  --sl-rule: #2a2825;
-  --sl-border: #34312d;
-  --sl-border-strong: #5a554d;
-  --sl-text: #d8d2c6;
-  --sl-strong: #f1ece2;
-  --sl-heading: #e6e0d4;
-  --sl-muted: #a29b8f;
-  --sl-url: #c9c2b5;
-  --sl-link: #e8c27f;
-  --sl-link-hover: #f3d9a6;
+  --sl-ground: #191410;
+  --sl-sheet: #221d17;
+  --sl-raised: #2c2620;
+  --sl-rail: #1e1915;
+  --sl-rule: #2d2721;
+  --sl-border: #373029;
+  --sl-border-strong: #5f5347;
+  --sl-text: #ddd1c2;
+  --sl-strong: #f5ebde;
+  --sl-heading: #ebdfd0;
+  --sl-muted: #a69a8b;
+  --sl-url: #cec1b1;
+  --sl-link: #eebf7e;
+  --sl-link-hover: #f8d7a5;
   --sl-visited: #c6a9ba;
-  --sl-accent: #e8c27f;
-  --sl-on-accent: #1a1814;
-  --sl-pill: #3b3326;
-  --sl-pill-icon: #e8c27f;
-  --sl-bar-on: #e8c27f;
-  --sl-bar-off: #3a3631;
-  --sl-tip-bg: #34312d;
-  --sl-tip-fg: #f1ece2;
-  --sl-tip-muted: #b3ac9f;
-  --sl-tip-bar: #e8c27f;
+  --sl-accent: #eebf7e;
+  --sl-on-accent: #1d1710;
+  --sl-pill: #42311e;
+  --sl-pill-icon: #eebf7e;
+  --sl-bar-on: #eebf7e;
+  --sl-bar-off: #3e352c;
+  --sl-tip-bg: #373029;
+  --sl-tip-fg: #f5ebde;
+  --sl-tip-muted: #b8ab9b;
+  --sl-tip-bar: #eebf7e;
   --sl-error: #e58a7a;
   --sl-warning: #e0b36a;
-  --sl-focus: #e8c27f;
-  --sl-scrim: rgb(22 21 19 / 92%);
+  --sl-focus: #eebf7e;
+  --sl-scrim: rgb(25 20 16 / 92%);
   --sl-shadow: 0 14px 36px rgb(0 0 0 / 50%);
-  --sl-code-keyword: #e8c27f;
+  --sl-code-keyword: #eebf7e;
   --sl-code-string: #b9c79a;
   --sl-code-number: #e0a07a;
-  --sl-code-comment: #8a8378;
+  --sl-code-comment: #8e8274;
 
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root.theme-auto {
-    --sl-ground: #161513;
-    --sl-sheet: #1f1e1b;
-    --sl-raised: #292724;
-    --sl-rail: #1b1a18;
-    --sl-rule: #2a2825;
-    --sl-border: #34312d;
-    --sl-border-strong: #5a554d;
-    --sl-text: #d8d2c6;
-    --sl-strong: #f1ece2;
-    --sl-heading: #e6e0d4;
-    --sl-muted: #a29b8f;
-    --sl-url: #c9c2b5;
-    --sl-link: #e8c27f;
-    --sl-link-hover: #f3d9a6;
+    --sl-ground: #191410;
+    --sl-sheet: #221d17;
+    --sl-raised: #2c2620;
+    --sl-rail: #1e1915;
+    --sl-rule: #2d2721;
+    --sl-border: #373029;
+    --sl-border-strong: #5f5347;
+    --sl-text: #ddd1c2;
+    --sl-strong: #f5ebde;
+    --sl-heading: #ebdfd0;
+    --sl-muted: #a69a8b;
+    --sl-url: #cec1b1;
+    --sl-link: #eebf7e;
+    --sl-link-hover: #f8d7a5;
     --sl-visited: #c6a9ba;
-    --sl-accent: #e8c27f;
-    --sl-on-accent: #1a1814;
-    --sl-pill: #3b3326;
-    --sl-pill-icon: #e8c27f;
-    --sl-bar-on: #e8c27f;
-    --sl-bar-off: #3a3631;
-    --sl-tip-bg: #34312d;
-    --sl-tip-fg: #f1ece2;
-    --sl-tip-muted: #b3ac9f;
-  --sl-tip-bar: #e8c27f;
+    --sl-accent: #eebf7e;
+    --sl-on-accent: #1d1710;
+    --sl-pill: #42311e;
+    --sl-pill-icon: #eebf7e;
+    --sl-bar-on: #eebf7e;
+    --sl-bar-off: #3e352c;
+    --sl-tip-bg: #373029;
+    --sl-tip-fg: #f5ebde;
+    --sl-tip-muted: #b8ab9b;
+    --sl-tip-bar: #eebf7e;
     --sl-error: #e58a7a;
     --sl-warning: #e0b36a;
-    --sl-focus: #e8c27f;
-    --sl-scrim: rgb(22 21 19 / 92%);
+    --sl-focus: #eebf7e;
+    --sl-scrim: rgb(25 20 16 / 92%);
     --sl-shadow: 0 14px 36px rgb(0 0 0 / 50%);
-    --sl-code-keyword: #e8c27f;
+    --sl-code-keyword: #eebf7e;
     --sl-code-string: #b9c79a;
     --sl-code-number: #e0a07a;
-    --sl-code-comment: #8a8378;
+    --sl-code-comment: #8e8274;
 
     color-scheme: dark;
   }
@@ -162,11 +163,11 @@
 /* "Black" keeps the night colours on a true-black ground for OLED screens */
 :root.theme-black {
   --sl-ground: #000000;
-  --sl-sheet: #121110;
-  --sl-raised: #1e1c1a;
-  --sl-rail: #0a0a09;
-  --sl-rule: #1e1c1a;
-  --sl-border: #2c2926;
+  --sl-sheet: #14110d;
+  --sl-raised: #201b16;
+  --sl-rail: #0c0907;
+  --sl-rule: #201b16;
+  --sl-border: #2f2822;
   --sl-scrim: rgb(0 0 0 / 92%);
 }
 
@@ -175,7 +176,7 @@
    :root.theme-dark rules. */
 :root[class] {
   --color-base-font: var(--sl-text);
-  --color-base-font-rgb: 216, 210, 198;
+  --color-base-font-rgb: 221, 209, 194;
   --color-base-background: var(--sl-ground);
   --color-base-background-mobile: var(--sl-ground);
   --color-url-font: var(--sl-link);
@@ -506,7 +507,10 @@ input[type="checkbox"]:not(.checkbox-onoff) {
 }
 
 /* ---- footer ---- */
+/* SearXNG makes the body a column as tall as the window; without flex-shrink: 0 a long
+   page squeezes the footer, and its overflow: hidden cuts the second line off */
 footer {
+  flex-shrink: 0;
   box-sizing: border-box;
   min-height: 0;
   padding: 22px 24px 26px;
@@ -985,6 +989,12 @@ body.results_endpoint > footer {
   color: var(--sl-text);
 }
 
+/* SearXNG opens the list whenever the search box gets focus, even before there is
+   anything to suggest; keep it closed until it has items */
+:root[class] .autocomplete:not(:has(> ul > li)) {
+  display: none;
+}
+
 :root[class] .autocomplete > ul > li {
   display: flex;
   align-items: center;
@@ -1184,7 +1194,7 @@ body.results_endpoint > footer {
   position: relative;
   width: auto;
   margin: 0;
-  padding: 0 0 22px;
+  padding: 0 0 var(--sl-result-gap);
   border: 0;
   border-radius: 0;
   background: none;
@@ -1261,14 +1271,15 @@ body.results_endpoint > footer {
 }
 
 /* title */
+/* title: in the reading face, which is quicker to take in at a glance than the serif */
 :root[class] .result h3 {
   margin: 3px 0 4px;
   padding: 0;
-  font-family: var(--sl-serif);
-  font-size: 1.3125rem;
+  font-family: var(--sl-sans);
+  font-size: 1.1875rem;
   font-weight: 500;
-  line-height: 1.25;
-  font-variation-settings: "opsz" 24;
+  line-height: 1.3;
+  letter-spacing: 0;
 }
 
 :root[class] .result h3 a {
@@ -1591,7 +1602,12 @@ body.results_endpoint > footer {
 }
 
 /* ---- keyboard navigation highlight (SearXNG's hotkeys) ---- */
+/* The space below a result is padding, which the highlight would fill and then spread
+   12px past, over the top of the next result. While a result is selected that space
+   becomes margin, so the highlight stops 12px below its content. */
 :root[class] article[data-vim-selected] {
+  margin-bottom: var(--sl-result-gap);
+  padding-bottom: 0;
   background: var(--sl-sheet);
   border-radius: 10px;
   box-shadow: 0 0 0 12px var(--sl-sheet);
@@ -1600,6 +1616,12 @@ body.results_endpoint > footer {
 
 :root[class] article[data-vim-selected]::before {
   content: none;
+}
+
+/* the flat-list rule above, with its !important margin, would otherwise win here */
+:root[class] #main_results .result[data-vim-selected]:is(.category-videos, .category-news, .category-map, .category-music, .category-social, .result-file) {
+  margin: 0 0 var(--sl-result-gap) !important;
+  border-radius: 10px;
 }
 
 /* ---- corrections: "Try searching for:" ---- */
@@ -1849,9 +1871,9 @@ body.results_endpoint > footer {
   }
 
   :root[class] .result {
+    --sl-result-gap: 20px;
     margin: 0;
     width: auto;
-    padding-bottom: 20px;
     background: none;
     border: 0;
   }
@@ -1922,7 +1944,7 @@ body.results_endpoint > footer {
   }
 
   :root[class] .result h3 {
-    font-size: 1.4375rem;
+    font-size: 1.3125rem;
   }
 
   :root[class] .result .content {
@@ -2227,6 +2249,16 @@ body.results_endpoint > footer {
   color: var(--sl-muted);
 }
 
+/* SearXNG gives the wrapper its own border and a fixed one-line height, which cut off
+   the box drawn on the text inside it; the text's box is the only one */
+:root[class] div.selectable_url {
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+}
+
 :root[class] #search_url pre,
 :root[class] .selectable_url pre {
   margin: 8px 0 0;
@@ -2369,6 +2401,7 @@ body.results_endpoint > footer {
 
 /* the picture whose details are open */
 :root[class] article.result-images[data-vim-selected] {
+  margin-bottom: 0;
   background: none;
   box-shadow: none;
 }
@@ -2486,10 +2519,11 @@ body.results_endpoint > footer {
 :root[class] #results.image-detail-open article.result-images[data-vim-selected] .detail .result-images-labels h4 {
   height: auto;
   margin: 0 0 6px;
-  font-family: var(--sl-serif);
-  font-size: 1.3125rem;
+  font-family: var(--sl-sans);
+  font-size: 1.1875rem;
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.3;
+  letter-spacing: 0;
   color: var(--sl-heading);
   white-space: normal;
   overflow: visible;
@@ -2941,8 +2975,11 @@ body.results_endpoint > footer {
 /* ---- preferences.css ---- */
 /* Preferences: tabs, one row per setting, the engines table, save and reset */
 
+/* SearXNG centres the page with auto margins in a flex column, which sizes it to its
+   content: a wide table or a long address then pushed it past the window. A set width
+   keeps it to the window (less the padding on each side), up to max-width. */
 :root[class] #main_preferences.page_with_header {
-  width: auto;
+  width: calc(100% - 2 * var(--sl-pad));
   max-width: 820px;
   margin: 0 auto;
   padding: 18px var(--sl-pad) 56px;
@@ -3332,18 +3369,97 @@ body.results_endpoint > footer {
   background: var(--sl-border-strong);
 }
 
-:root[class] #main_preferences .engine-tooltip {
+/* Engine details on hover. SearXNG places these from the middle of an 85em-wide page
+   (and from 10em on tablets, with !important), which inside a cell lands far to the
+   left and off the table. Here each one opens just below its own cell. */
+:root[class] #main_preferences table.table_engines .engine-tooltip {
+  top: calc(100% - 4px);
+  bottom: auto;
+  left: auto !important;
+  right: auto !important;
+  inset-inline-start: 4px !important;
+  width: max-content;
+  max-width: min(24rem, calc(100vw - 2 * var(--sl-pad) - 24px));
+  margin: 0;
   padding: 12px 14px;
   background: var(--sl-sheet);
   border: 1px solid var(--sl-border);
   border-radius: 10px;
   box-shadow: var(--sl-shadow);
   color: var(--sl-text);
+  font-size: 0.875rem;
   font-weight: 400;
+  line-height: 1.5;
+  text-align: start;
+  white-space: normal;
 }
 
+/* with room beside it, the engine's details open next to its name rather than over the
+   rows below, so moving down the list closes one and opens the next */
+@media (min-width: 760px) {
+  :root[class] #main_preferences table.table_engines th.name > .engine-tooltip {
+    top: 2px;
+    inset-inline-start: calc(100% - 10px) !important;
+  }
+}
+
+/* response time and reliability are the last columns: open those towards the start */
+:root[class] #main_preferences td:has(> .engine-tooltip) {
+  position: relative;
+}
+
+:root[class] #main_preferences table.table_engines td > .engine-tooltip {
+  inset-inline-start: auto !important;
+  inset-inline-end: 4px !important;
+}
+
+:root[class] #main_preferences table.table_engines .engine-tooltip p {
+  margin: 0 0 6px;
+}
+
+:root[class] #main_preferences table.table_engines .engine-tooltip p:last-child {
+  margin-bottom: 0;
+}
+
+:root[class] #main_preferences table.table_engines .engine-tooltip .engine-description {
+  margin: 0 0 8px;
+  color: var(--sl-text);
+}
+
+:root[class] #main_preferences .engine-tooltip a {
+  overflow-wrap: anywhere;
+}
+
+/* "!bang for this engine", then its bangs on the line below */
+:root[class] #main_preferences .engine-tooltip .right {
+  display: block;
+  float: none;
+  margin: 10px 0 4px;
+  color: var(--sl-muted);
+  font-size: 0.8125rem;
+}
+
+:root[class] #main_preferences table.table_engines .engine-tooltip .bang {
+  display: inline-block;
+  margin: 0 4px 4px 0;
+}
+
+/* The table scrolls sideways, and a scrolling box clips in both directions, so tooltips
+   on the last rows were cut off at the table's bottom edge. The padding gives them room
+   inside the box; the negative margin takes that space back from the page. It is only
+   added while a row is hovered, so the page never ends in a strip of empty space. */
 :root[class] #main_preferences .scrollx {
   overflow-x: auto;
+}
+
+:root[class] #main_preferences .scrollx:has(tr:hover) {
+  padding-bottom: 480px;
+  margin-bottom: -480px;
+  pointer-events: none;
+}
+
+:root[class] #main_preferences .scrollx > * {
+  pointer-events: auto;
 }
 
 /* cookies tab */
@@ -3354,6 +3470,62 @@ body.results_endpoint > footer {
 
 :root[class] #main_preferences table.cookies > tbody > tr:nth-child(even) > td {
   background: none;
+}
+
+/* cookies tab: the preferences URLs and hash read as one-line fields, like the hash input
+   below them; clicking one selects all of it (SearXNG sets user-select: all) */
+:root[class] #main_preferences h4 {
+  margin: 24px 0 8px;
+  font-family: var(--sl-sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--sl-heading);
+}
+
+:root[class] #main_preferences .selectable_url pre {
+  height: 38px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--sl-border);
+  border-radius: 8px;
+  background: var(--sl-sheet);
+  color: var(--sl-url);
+  font-size: 0.8125rem;
+  line-height: 36px;
+  white-space: nowrap;
+  word-break: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: text;
+}
+
+:root[class] #main_preferences .selectable_url + p.small_font {
+  margin-top: 6px;
+}
+
+:root[class] #main_preferences #copy-hash-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:root[class] #main_preferences #copy-hash-container .selectable_url {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+:root[class] #main_preferences #copy-hash {
+  flex-shrink: 0;
+  height: 38px;
+  margin: 0;
+  padding: 0 18px;
+}
+
+:root[class] #main_preferences #pref-hash-input {
+  width: 100%;
 }
 
 /* ---- save, reset, back ---- */
@@ -3448,8 +3620,9 @@ body.results_endpoint > footer {
 /* ---- pages.css ---- */
 /* About, engine stats, error pages and other pages SearXNG renders with a header */
 
+/* a set width, as on the preferences page, so wide content cannot push past the window */
 :root[class] .page_with_header:not(#main_preferences) {
-  width: auto;
+  width: calc(100% - 2 * var(--sl-pad));
   max-width: 820px;
   margin: 0 auto;
   padding: 18px var(--sl-pad) 56px;

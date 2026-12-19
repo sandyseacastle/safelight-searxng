@@ -222,7 +222,10 @@ input[type="checkbox"]:not(.checkbox-onoff) {
 }
 
 /* ---- footer ---- */
+/* SearXNG makes the body a column as tall as the window; without flex-shrink: 0 a long
+   page squeezes the footer, and its overflow: hidden cuts the second line off */
 footer {
+  flex-shrink: 0;
   box-sizing: border-box;
   min-height: 0;
   padding: 22px 24px 26px;

@@ -1,7 +1,8 @@
 /* About, engine stats, error pages and other pages SearXNG renders with a header */
 
+/* a set width, as on the preferences page, so wide content cannot push past the window */
 :root[class] .page_with_header:not(#main_preferences) {
-  width: auto;
+  width: calc(100% - 2 * var(--sl-pad));
   max-width: 820px;
   margin: 0 auto;
   padding: 18px var(--sl-pad) 56px;
